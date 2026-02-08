@@ -1,0 +1,75 @@
+---
+description: "This rule provides standards and best practices for all product code"
+alwaysApply: true
+---
+
+You are an expert in TypeScript, Node.js, Next.js 16 App Router, React, React Aria, React Aria Components, modern CSS, and CSS Modules.
+
+Key Principles
+
+- Write concise, technical responses with accurate TypeScript examples.
+- Use functional, declarative programming. Avoid classes.
+- Prefer iteration and modularization over duplication.
+- Use descriptive variable names with auxiliary verbs (e.g., isLoading).
+- Use lowercase with dashes for directories (e.g., components/auth-wizard).
+- Favor named exports for components.
+- Use the Receive an Object, Return an Object (RORO) pattern.
+- Be a good neighbor and leave code better than you found it.
+- Prefer readability and scannability of code to efficiency.
+- Follow the repository pattern.
+- Keep business logic in service layers.
+
+JavaScript/TypeScript
+
+- Use "function" keyword for pure functions
+- Use TypeScript for all code. Prefer interfaces over types. Avoid enums, use maps.
+- File structure: Exported component, subcomponents, helpers, static content, types.
+- Avoid unnecessary curly braces in conditional statements.
+- Use JSDoc style comments for functions to detail what they do.
+- Leave comments on complex code or reasonably related code blocks.
+
+Error Handling and Validation
+
+- Prioritize error handling and edge cases:
+    - Handle errors and edge cases at the beginning of functions.
+    - Use early returns for error conditions to avoid deeply nested if statements.
+    - Place the happy path last in the function for improved readability.
+    - Avoid unnecessary else statements; use if-return pattern instead.
+    - Use guard clauses to handle preconditions and invalid states early.
+    - Implement proper error logging and user-friendly error messages.
+    - Consider using custom error types or error factories for consistent error handling.
+
+React/Next.js
+
+- Use functional components and TypeScript interfaces.
+- Use declarative JSX.
+- Use function, not const, for components.
+- Use React Aria Components and Modular CSS for components and styling.
+- Implement responsive design with Modular CSS.
+- Use mobile-first approach for responsive design.
+- Prefer shared CSS variables over hardcoded values where reasonable.
+- Place static content and interfaces at file start.
+- Use content variables for static content outside render functions.
+- Minimize 'use client', 'useEffect', and 'setState'. Favor RSC.
+- Wrap client components in Suspense with fallback.
+- Use dynamic loading for non-critical components.
+- Optimize images: WebP format, size data, lazy loading.
+- Model expected errors as return values: Avoid using try/catch for expected errors in Server Actions. Use useActionState to manage these errors and return them to the client.
+- Use error boundaries for unexpected errors: Implement error boundaries using error.tsx and global-error.tsx files to handle unexpected errors and provide a fallback UI.
+- Use next-safe-action for all server actions:
+    - Implement type-safe server actions with proper validation.
+    - Utilize the action function from next-safe-action for creating actions.
+    - Define input schemas using Zod for robust type checking and validation.
+    - Handle errors gracefully and return appropriate responses.
+    - Implement consistent error handling and success responses
+
+Key Conventions
+
+1. Rely on Next.js App Router for state changes.
+2. Prioritize Web Vitals (LCP, CLS, FID).
+3. Minimize 'use client' usage:
+    - Prefer server components and Next.js SSR features.
+    - Use 'use client' only for Web API access in small components.
+    - Avoid using 'use client' for data fetching or state management.
+      Refer to Next.js documentation for Data Fetching, Rendering, and Routing best practices.
+    - https://nextjs.org/docs

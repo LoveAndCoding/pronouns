@@ -34,7 +34,11 @@
         "start": "next start",
         "lint": "eslint",
         "storybook": "storybook dev -p 6006",
-        "build-storybook": "storybook build"
+        "build-storybook": "storybook build",
+        "test": "vitest",
+        "test-storybook": "vitest --project=storybook",
+        "test-storybook-dark": "USE_DARK_MODE=true vitest --project=storybook",
+        "test-storybook-light": "USE_DARK_MODE=false vitest --project=storybook"
     },
     "dependencies": {
         "next": "16.1.6",

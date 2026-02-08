@@ -1,4 +1,5 @@
 :root {
+    color-scheme: light dark;
     /* Gray */
     --color-gray-50: #f5f4f5;
     --color-gray-100: #e8e7e9;
@@ -152,6 +153,51 @@
     /* Spacing */
     --space-page-padding-y: 16px;
     --space-layer-1-padding-x: 12px;
+
+    /* Button sizing (from Figma 19-71) */
+    --space-button-padding-x-xs: 8px;
+    --space-button-padding-y-xs: 4px;
+    --space-button-padding-x-sm: 12px;
+    --space-button-padding-y-sm: 6px;
+    --space-button-padding-x-md: 24px;
+    --space-button-padding-y-md: 8px;
+    --space-button-padding-x-lg: 32px;
+    --space-button-padding-y-lg: 12px;
+    --space-button-padding-x-xl: 42px;
+    --space-button-padding-y-xl: 16px;
+
+    --radius-button-xs: 2px;
+    --radius-button-sm: 6px;
+    --radius-button-md: 10px;
+    --radius-button-lg: 16px;
+    --radius-button-xl: 22px;
+
+    --ring-button-xs: 4px;
+    --ring-button-sm: 4px;
+    --ring-button-md: 6px;
+    --ring-button-lg: 8px;
+    --ring-button-xl: 8px;
+
+    --shadow-button-xs: 0px 1px 1px 0px rgba(13, 12, 13, 0.2),
+        0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+    --shadow-button-xs-pressed: 0px 3px 1px 0px rgba(13, 12, 13, 0.2),
+        0px 5px 12px 0px rgba(13, 12, 13, 0.08);
+    --shadow-button-sm: 0px 2px 1px 0px rgba(13, 12, 13, 0.2),
+        0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+    --shadow-button-sm-pressed: 0px 4px 1px 0px rgba(13, 12, 13, 0.25),
+        0px 3px 12px 0px rgba(13, 12, 13, 0.12);
+    --shadow-button-md: 0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+        0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+    --shadow-button-md-pressed: 0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+        0px 3px 12px 0px rgba(13, 12, 13, 0.12);
+    --shadow-button-lg: 0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+        0px 5px 16px 0px rgba(13, 12, 13, 0.08);
+    --shadow-button-lg-pressed: 0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+        0px 5px 16px 0px rgba(13, 12, 13, 0.12);
+    --shadow-button-xl: 0px 4px 1px 0px rgba(13, 12, 13, 0.25),
+        0px 4px 18px 0px rgba(13, 12, 13, 0.1);
+    --shadow-button-xl-pressed: 0px 6px 1px 0px rgba(13, 12, 13, 0.25),
+        0px 4px 18px 0px rgba(13, 12, 13, 0.15);
 
     /* Font family (Serif) */
     --font-serif: Laila;

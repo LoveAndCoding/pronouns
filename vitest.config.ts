@@ -12,6 +12,13 @@ const dirname =
         ? __dirname
         : path.dirname(fileURLToPath(import.meta.url));
 
+const colorScheme =
+    process.env.USE_DARK_MODE === "true"
+        ? "dark"
+        : process.env.USE_DARK_MODE === "false"
+          ? "light"
+          : "no-preference";
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
     test: {
@@ -30,7 +37,11 @@ export default defineConfig({
                     browser: {
                         enabled: true,
                         headless: true,
-                        provider: playwright({}),
+                        provider: playwright({
+                            contextOptions: {
+                                colorScheme,
+                            },
+                        }),
                         instances: [{ browser: "chromium" }],
                     },
                     setupFiles: [".storybook/vitest.setup.ts"],
