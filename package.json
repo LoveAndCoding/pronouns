@@ -1,0 +1,51 @@
+{
+  "name": "pronouns.lgbt",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LoveAndCoding/pronouns.git"
+  },
+  "author": {
+    "name": "LoveAndCoding",
+    "email": "loveandcoding@gmail.com",
+    "url": "https://github.com/LoveAndCoding"
+  },
+  "license": "MIT",
+  "homepage": "https://pronouns.lgbt",
+  "bugs": {
+    "url": "https://github.com/LoveAndCoding/pronouns/issues"
+  },
+  "keywords": [
+    "pronouns",
+    "lgbt",
+    "guide",
+    "resource"
+  ],
+  "contributors": [
+    {
+      "name": "LoveAndCoding",
+      "email": "loveandcoding@gmail.com",
+      "url": "https://github.com/LoveAndCoding"
+    }
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "typescript": "^5"
+  }
+}
