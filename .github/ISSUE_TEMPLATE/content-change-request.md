@@ -1,10 +1,9 @@
 ---
 name: Content change request
 about: Let us know we may need to update our content in some significant way
-title: ''
-labels: ''
-assignees: ''
-
+title: ""
+labels: ""
+assignees: ""
 ---
 
 **What is the content you'd like to see changes made to?**

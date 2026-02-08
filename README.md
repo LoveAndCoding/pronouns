@@ -2,10 +2,10 @@
 
 This site serves as a guide to pronouns covering the following topics:
 
--   What are personal pronouns
--   Some do's and don'ts for using people's pronouns
--   How you (yes, you!) can get better at using people's personal pronouns
--   Some digital stickers you can use to show off what your pronouns are
+- What are personal pronouns
+- Some do's and don'ts for using people's pronouns
+- How you (yes, you!) can get better at using people's personal pronouns
+- Some digital stickers you can use to show off what your pronouns are
 
 The primary purpose of this site is to be used as a resource for folks who may
 not be familiar with personal pronouns. It is meant to serve as a tour guide
