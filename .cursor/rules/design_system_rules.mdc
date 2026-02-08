@@ -1,0 +1,46 @@
+---
+description: Design system structure + Figma MCP integration notes
+alwaysApply: true
+---
+
+# Design System Rules (pronouns.lgbt)
+
+## Tokens
+- No tokens defined yet. Add CSS variables in `src/styles/global.css` under `:root`.
+- Mirror Figma token names; keep prefixes like `--color-*`, `--space-*`, `--font-*`.
+```css
+:root {
+  --color-bg: #ffffff;
+  --space-2: 0.5rem;
+}
+```
+
+## Components
+- Components live in `src/components/<name>/` with co-located `.tsx` + `.module.css`.
+- Use React Aria components as the base (see `react-aria-components`).
+```tsx
+import styles from "./link.module.css";
+// …use className from CSS Modules and data-appearance
+```
+
+## Frameworks & Build
+- Next.js App Router in `src/app`, React 19.
+- Storybook with `@storybook/nextjs-vite` (`.storybook/main.ts`).
+- Path alias: `@/*` → `src/*` (`tsconfig.json`).
+
+## Assets & Icons
+- Assets are stored in `images/` at repo root; no CDN config found.
+- No icon system yet; if added, define a single import path and naming scheme.
+
+## Styling Approach
+- CSS Modules for component styles (e.g. `src/components/link/link.module.css`).
+- Global styles live in `src/styles/global.css` (currently empty).
+- Use standard CSS media queries for responsive behavior in modules.
+
+## Project Structure
+- `src/app` for routes, `src/components` for UI, `src/styles` for globals.
+
+## Figma MCP Integration
+- Map Figma tokens → CSS variables first; avoid hardcoded values in components.
+- When creating components, wire tokens via CSS Modules and expose props that match Figma variants.
+- Add/update Storybook stories for each component to validate visuals and a11y.

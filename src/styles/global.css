@@ -1,0 +1,158 @@
+:root {
+    /* Gray */
+    --color-gray-50: #f5f4f5;
+    --color-gray-100: #e8e7e9;
+    --color-gray-200: #cfcdd0;
+    --color-gray-300: #b5b2b8;
+    --color-gray-400: #9c98a0;
+    --color-gray-500: #827d87;
+    --color-gray-600: #69646d;
+    --color-gray-700: #524e55;
+    --color-gray-800: #38363a;
+    --color-gray-900: #212022;
+    --color-gray-950: #141415;
+
+    /* Blue Gray */
+    --color-blue-gray-50: #f3f5f6;
+    --color-blue-gray-100: #e5e9eb;
+    --color-blue-gray-200: #ced6da;
+    --color-blue-gray-300: #b4c1c6;
+    --color-blue-gray-400: #9aabb2;
+    --color-blue-gray-500: #7f959e;
+    --color-blue-gray-600: #6a828b;
+    --color-blue-gray-700: #566971;
+    --color-blue-gray-800: #425157;
+    --color-blue-gray-900: #21292b;
+    --color-blue-gray-950: #121617;
+
+    /* Grass */
+    --color-grass-50: #f3fcf3;
+    --color-grass-100: #e2f8e2;
+    --color-grass-200: #bdf0bd;
+    --color-grass-300: #98e797;
+    --color-grass-400: #74df72;
+    --color-grass-500: #4ed64b;
+    --color-grass-600: #3dab3a;
+    --color-grass-700: #2b8029;
+    --color-grass-800: #1c591a;
+    --color-grass-900: #0c330c;
+    --color-grass-950: #062306;
+
+    /* Rosey */
+    --color-rosey-50: #fdf7fa;
+    --color-rosey-100: #f9e6f0;
+    --color-rosey-200: #f3c9df;
+    --color-rosey-300: #eba8cc;
+    --color-rosey-400: #e58bbb;
+    --color-rosey-500: #dd69a7;
+    --color-rosey-600: #d64b95;
+    --color-rosey-700: #b32972;
+    --color-rosey-800: #741a4a;
+    --color-rosey-900: #3a0d25;
+    --color-rosey-950: #1d0713;
+
+    /* Royal */
+    --color-royal-50: #fcf7fd;
+    --color-royal-100: #f5e6fa;
+    --color-royal-200: #e9c4f3;
+    --color-royal-300: #da9eeb;
+    --color-royal-400: #cd7ce4;
+    --color-royal-500: #c15add;
+    --color-royal-600: #b538d6;
+    --color-royal-700: #8c23a9;
+    --color-royal-800: #5b176e;
+    --color-royal-900: #2e0b37;
+    --color-royal-950: #19061e;
+
+    /* Lemon */
+    --color-lemon-50: #fffdeb;
+    --color-lemon-100: #fffbd7;
+    --color-lemon-200: #fef6ae;
+    --color-lemon-300: #fef286;
+    --color-lemon-400: #fded58;
+    --color-lemon-500: #fde931;
+    --color-lemon-600: #f2da02;
+    --color-lemon-700: #b6a402;
+    --color-lemon-800: #7e7201;
+    --color-lemon-900: #423b01;
+    --color-lemon-950: #282400;
+
+    /* Orangesicle */
+    --color-orangesicle-50: #fff4eb;
+    --color-orangesicle-100: #fee9d7;
+    --color-orangesicle-200: #fdd2af;
+    --color-orangesicle-300: #fcbc87;
+    --color-orangesicle-400: #fca65f;
+    --color-orangesicle-500: #fb8f37;
+    --color-orangesicle-600: #cf7012;
+    --color-orangesicle-700: #a05400;
+    --color-orangesicle-800: #723a00;
+    --color-orangesicle-900: #472200;
+    --color-orangesicle-950: #321600;
+
+    /* Soul */
+    --color-soul-50: #f0f8ff;
+    --color-soul-100: #d7ecfe;
+    --color-soul-200: #a5d4fe;
+    --color-soul-300: #72bcfd;
+    --color-soul-400: #40a4fc;
+    --color-soul-500: #0e8dfb;
+    --color-soul-600: #0372d3;
+    --color-soul-700: #0357a1;
+    --color-soul-800: #023c6e;
+    --color-soul-900: #01223f;
+    --color-soul-950: #011323;
+
+    /* Heart */
+    --color-heart-50: #fceef1;
+    --color-heart-100: #f8dde2;
+    --color-heart-200: #f1bbc5;
+    --color-heart-300: #ea9aa8;
+    --color-heart-400: #e47c8f;
+    --color-heart-500: #dd5a72;
+    --color-heart-600: #d63854;
+    --color-heart-700: #ad243d;
+    --color-heart-800: #7b192b;
+    --color-heart-900: #480f19;
+    --color-heart-950: #2f0a10;
+
+    /* UI */
+    --color-lovely-ui-white: #fafafa;
+    --color-lovely-ui-black: #0d0c0d;
+
+    /* Atoms – Typography / Meaning (from Figma 216-411) */
+    --color-typography-meaning-contrast-bold-neutral: #f3f5f6;
+    --color-background-meaning-bold-neutral: #566971;
+
+    /* Typography – Extra Small Paragraph */
+    --extra-small-paragraph-letter-spacing: 0;
+    --extra-small-paragraph-font-size: 12px;
+    --extra-small-paragraph-line-height: 18px;
+
+    /* Typography – Small Paragraph */
+    --small-paragraph-letter-spacing: 0;
+    --small-paragraph-font-size: 14px;
+    --small-paragraph-line-height: 23.8px;
+
+    /* Typography – Paragraph */
+    --paragraph-letter-spacing: 0;
+    --paragraph-font-size: 16px;
+    --paragraph-line-height: 27.2px;
+
+    /* Typography – Large Paragraph */
+    --large-paragraph-letter-spacing: 0;
+    --large-paragraph-font-size: 20px;
+    --large-paragraph-line-height: 30px;
+
+    /* Inline Block */
+    --inline-block-padding-x: 12px;
+    --inline-block-padding-y: 8px;
+    --inline-block-radius: 4px;
+
+    /* Spacing */
+    --space-page-padding-y: 16px;
+    --space-layer-1-padding-x: 12px;
+
+    /* Font family (Serif) */
+    --font-serif: Laila;
+}
