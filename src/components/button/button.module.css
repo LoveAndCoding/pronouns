@@ -15,6 +15,51 @@
     line-height: var(--button-line-height);
     padding: var(--button-padding-y) var(--button-padding-x);
     text-decoration: none;
+    transition:
+        background-color 120ms ease,
+        box-shadow 120ms ease,
+        color 120ms ease,
+        border-color 120ms ease;
+    --button-fill-bg: var(--motif-1100);
+    --button-fill-bg-hover: var(--motif-1300);
+    --button-fill-bg-pressed: var(--motif-1400);
+    --button-fill-bg-focus: var(--motif-1400);
+    --button-fill-text: var(--motif-100);
+    --button-text: var(--motif-1200);
+    --button-text-hover: var(--motif-1300);
+    --button-text-pressed: var(--motif-1500);
+    --button-border: var(--motif-1000);
+    --button-border-hover: var(--motif-1100);
+    --button-border-pressed: var(--motif-1100);
+    --button-surface-outline: var(--color-base);
+    --button-surface-outline-hover: var(--motif-200);
+    --button-surface-outline-pressed: var(--motif-300);
+    --button-surface-text: var(--color-base);
+    --button-surface-text-hover: var(--motif-100);
+    --button-surface-text-pressed: var(--motif-300);
+    --button-focus-ring-fill: var(--motif-700);
+    --button-focus-ring-outline: var(--motif-800);
+    --button-disabled-fill-bg: var(--motif-800);
+    --button-disabled-fill-text: var(--color-base);
+    --button-disabled-surface: var(--color-base);
+    --button-disabled-text: var(--color-blue-gray-800);
+    --button-disabled-border: var(--color-blue-gray-700);
+}
+
+.content {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--space-2);
+}
+
+.label {
+    display: inline-block;
+}
+
+.icon {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
 }
 
 .button:disabled,
@@ -99,16 +144,16 @@
     background-color: var(--button-fill-bg-hover);
 }
 
-.fill[data-pressed] {
+.fill[data-pressed],
+.fill[aria-pressed="true"] {
     background-color: var(--button-fill-bg-pressed);
     box-shadow: var(--button-shadow-pressed);
 }
 
 .fill[data-focus-visible] {
     background-color: var(--button-fill-bg-focus);
-    box-shadow:
-        0 0 0 var(--button-ring) var(--button-focus-ring-fill),
-        var(--button-shadow);
+    box-shadow: var(--button-shadow);
+    outline: var(--button-ring) solid var(--button-focus-ring-fill);
 }
 
 .fill:disabled,
@@ -129,7 +174,8 @@
     color: var(--button-text-hover);
 }
 
-.outline[data-pressed] {
+.outline[data-pressed],
+.outline[aria-pressed="true"] {
     background-color: var(--button-surface-outline-pressed);
     border-color: var(--button-border-pressed);
     color: var(--button-text-pressed);
@@ -138,9 +184,8 @@
 
 .outline[data-focus-visible] {
     background-color: var(--button-surface-outline-hover);
-    box-shadow:
-        0 0 0 var(--button-ring) var(--button-focus-ring-outline),
-        var(--button-shadow);
+    box-shadow: var(--button-shadow);
+    outline: var(--button-ring) solid var(--button-focus-ring-outline);
 }
 
 .outline:disabled,
@@ -161,7 +206,8 @@
     color: var(--button-text-hover);
 }
 
-.text[data-pressed] {
+.text[data-pressed],
+.text[aria-pressed="true"] {
     background-color: var(--button-surface-text-pressed);
     color: var(--button-text-pressed);
     box-shadow: var(--button-shadow-pressed);
@@ -169,9 +215,8 @@
 
 .text[data-focus-visible] {
     background-color: var(--button-surface-text-hover);
-    box-shadow:
-        0 0 0 var(--button-ring) var(--button-focus-ring-outline),
-        var(--button-shadow);
+    box-shadow: var(--button-shadow);
+    outline: var(--button-ring) solid var(--button-focus-ring-outline);
 }
 
 .text:disabled,
@@ -180,570 +225,6 @@
     color: var(--button-disabled-text);
 }
 
-/* Motifs */
-.button[data-motif="soul"] {
-    --button-fill-bg: light-dark(var(--color-soul-700), var(--color-soul-200));
-    --button-fill-bg-hover: light-dark(
-        var(--color-soul-800),
-        var(--color-soul-100)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-soul-900),
-        var(--color-soul-50)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-soul-800),
-        var(--color-soul-100)
-    );
-    --button-fill-text: light-dark(var(--color-soul-50), var(--color-soul-900));
-    --button-text: light-dark(var(--color-soul-800), var(--color-soul-200));
-    --button-text-hover: light-dark(
-        var(--color-soul-900),
-        var(--color-soul-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-soul-900),
-        var(--color-soul-50)
-    );
-    --button-border: light-dark(var(--color-soul-800), var(--color-soul-300));
-    --button-border-hover: light-dark(
-        var(--color-soul-900),
-        var(--color-soul-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-soul-900),
-        var(--color-soul-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-soul-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-soul-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-soul-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-soul-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-soul-300);
-    --button-focus-ring-outline: var(--color-soul-500);
-    --button-disabled-fill-bg: var(--color-soul-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-white);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
-}
-
-.button[data-motif="heart"] {
-    --button-fill-bg: light-dark(
-        var(--color-heart-700),
-        var(--color-heart-200)
-    );
-    --button-fill-bg-hover: light-dark(
-        var(--color-heart-800),
-        var(--color-heart-100)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-heart-900),
-        var(--color-heart-50)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-heart-800),
-        var(--color-heart-100)
-    );
-    --button-fill-text: light-dark(
-        var(--color-heart-50),
-        var(--color-heart-900)
-    );
-    --button-text: light-dark(var(--color-heart-800), var(--color-heart-200));
-    --button-text-hover: light-dark(
-        var(--color-heart-900),
-        var(--color-heart-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-heart-900),
-        var(--color-heart-50)
-    );
-    --button-border: light-dark(var(--color-heart-800), var(--color-heart-300));
-    --button-border-hover: light-dark(
-        var(--color-heart-900),
-        var(--color-heart-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-heart-900),
-        var(--color-heart-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-heart-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-heart-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-heart-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-heart-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-heart-300);
-    --button-focus-ring-outline: var(--color-heart-500);
-    --button-disabled-fill-bg: var(--color-heart-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-white);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
-}
-
-.button[data-motif="orangesicle"] {
-    --button-fill-bg: light-dark(
-        var(--color-orangesicle-400),
-        var(--color-orangesicle-800)
-    );
-    --button-fill-bg-hover: light-dark(
-        var(--color-orangesicle-500),
-        var(--color-orangesicle-700)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-orangesicle-600),
-        var(--color-orangesicle-900)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-orangesicle-500),
-        var(--color-orangesicle-700)
-    );
-    --button-fill-text: light-dark(
-        var(--color-orangesicle-900),
-        var(--color-orangesicle-50)
-    );
-    --button-text: light-dark(
-        var(--color-orangesicle-800),
-        var(--color-orangesicle-200)
-    );
-    --button-text-hover: light-dark(
-        var(--color-orangesicle-900),
-        var(--color-orangesicle-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-orangesicle-900),
-        var(--color-orangesicle-50)
-    );
-    --button-border: light-dark(
-        var(--color-orangesicle-800),
-        var(--color-orangesicle-300)
-    );
-    --button-border-hover: light-dark(
-        var(--color-orangesicle-900),
-        var(--color-orangesicle-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-orangesicle-900),
-        var(--color-orangesicle-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-orangesicle-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-orangesicle-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-orangesicle-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-orangesicle-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-orangesicle-300);
-    --button-focus-ring-outline: var(--color-orangesicle-500);
-    --button-disabled-fill-bg: var(--color-orangesicle-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-white);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
-}
-
-.button[data-motif="lemon"] {
-    --button-fill-bg: light-dark(
-        var(--color-lemon-400),
-        var(--color-lemon-800)
-    );
-    --button-fill-bg-hover: light-dark(
-        var(--color-lemon-500),
-        var(--color-lemon-700)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-lemon-600),
-        var(--color-lemon-900)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-lemon-500),
-        var(--color-lemon-700)
-    );
-    --button-fill-text: light-dark(
-        var(--color-lemon-900),
-        var(--color-lemon-50)
-    );
-    --button-text: light-dark(var(--color-lemon-900), var(--color-lemon-200));
-    --button-text-hover: light-dark(
-        var(--color-lemon-900),
-        var(--color-lemon-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-lemon-900),
-        var(--color-lemon-50)
-    );
-    --button-border: light-dark(var(--color-lemon-900), var(--color-lemon-300));
-    --button-border-hover: light-dark(
-        var(--color-lemon-900),
-        var(--color-lemon-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-lemon-900),
-        var(--color-lemon-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-lemon-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-lemon-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-lemon-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-lemon-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-lemon-300);
-    --button-focus-ring-outline: var(--color-lemon-500);
-    --button-disabled-fill-bg: var(--color-lemon-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-black);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
-}
-
-.button[data-motif="royal"] {
-    --button-fill-bg: light-dark(
-        var(--color-royal-700),
-        var(--color-royal-200)
-    );
-    --button-fill-bg-hover: light-dark(
-        var(--color-royal-800),
-        var(--color-royal-100)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-royal-900),
-        var(--color-royal-50)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-royal-800),
-        var(--color-royal-100)
-    );
-    --button-fill-text: light-dark(
-        var(--color-royal-50),
-        var(--color-royal-900)
-    );
-    --button-text: light-dark(var(--color-royal-800), var(--color-royal-200));
-    --button-text-hover: light-dark(
-        var(--color-royal-900),
-        var(--color-royal-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-royal-900),
-        var(--color-royal-50)
-    );
-    --button-border: light-dark(var(--color-royal-800), var(--color-royal-300));
-    --button-border-hover: light-dark(
-        var(--color-royal-900),
-        var(--color-royal-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-royal-900),
-        var(--color-royal-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-royal-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-royal-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-royal-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-royal-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-royal-300);
-    --button-focus-ring-outline: var(--color-royal-500);
-    --button-disabled-fill-bg: var(--color-royal-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-white);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
-}
-
-.button[data-motif="rosey"] {
-    --button-fill-bg: light-dark(
-        var(--color-rosey-700),
-        var(--color-rosey-200)
-    );
-    --button-fill-bg-hover: light-dark(
-        var(--color-rosey-800),
-        var(--color-rosey-100)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-rosey-900),
-        var(--color-rosey-50)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-rosey-800),
-        var(--color-rosey-100)
-    );
-    --button-fill-text: light-dark(
-        var(--color-rosey-50),
-        var(--color-rosey-900)
-    );
-    --button-text: light-dark(var(--color-rosey-800), var(--color-rosey-200));
-    --button-text-hover: light-dark(
-        var(--color-rosey-900),
-        var(--color-rosey-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-rosey-900),
-        var(--color-rosey-50)
-    );
-    --button-border: light-dark(var(--color-rosey-800), var(--color-rosey-300));
-    --button-border-hover: light-dark(
-        var(--color-rosey-900),
-        var(--color-rosey-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-rosey-900),
-        var(--color-rosey-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-rosey-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-rosey-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-rosey-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-rosey-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-rosey-300);
-    --button-focus-ring-outline: var(--color-rosey-500);
-    --button-disabled-fill-bg: var(--color-rosey-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-white);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
-}
-
-.button[data-motif="grass"] {
-    --button-fill-bg: light-dark(
-        var(--color-grass-800),
-        var(--color-grass-200)
-    );
-    --button-fill-bg-hover: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-100)
-    );
-    --button-fill-bg-pressed: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-50)
-    );
-    --button-fill-bg-focus: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-50)
-    );
-    --button-fill-text: light-dark(
-        var(--color-grass-50),
-        var(--color-grass-900)
-    );
-    --button-text: light-dark(var(--color-grass-800), var(--color-grass-200));
-    --button-text-hover: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-100)
-    );
-    --button-text-pressed: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-50)
-    );
-    --button-border: light-dark(var(--color-grass-800), var(--color-grass-300));
-    --button-border-hover: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-200)
-    );
-    --button-border-pressed: light-dark(
-        var(--color-grass-900),
-        var(--color-grass-100)
-    );
-    --button-surface-outline: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-outline-hover: light-dark(
-        var(--color-grass-200),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-outline-pressed: light-dark(
-        var(--color-grass-300),
-        var(--color-blue-gray-800)
-    );
-    --button-surface-text: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-surface-text-hover: light-dark(
-        var(--color-grass-100),
-        var(--color-blue-gray-900)
-    );
-    --button-surface-text-pressed: light-dark(
-        var(--color-grass-300),
-        var(--color-blue-gray-800)
-    );
-    --button-focus-ring-fill: var(--color-grass-300);
-    --button-focus-ring-outline: var(--color-grass-500);
-    --button-disabled-fill-bg: var(--color-grass-800);
-    --button-disabled-fill-text: var(--color-lovely-ui-white);
-    --button-disabled-surface: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-blue-gray-950)
-    );
-    --button-disabled-text: light-dark(
-        var(--color-blue-gray-800),
-        var(--color-blue-gray-200)
-    );
-    --button-disabled-border: light-dark(
-        var(--color-blue-gray-700),
-        var(--color-blue-gray-300)
-    );
+.pill {
+    --button-radius: var(--radius-full);
 }

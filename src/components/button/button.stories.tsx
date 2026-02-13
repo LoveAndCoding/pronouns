@@ -85,6 +85,60 @@ export const Motifs: StoryObj<typeof Button> = {
     ),
 };
 
+export const Appearances: StoryObj<typeof Button> = {
+    render: (args) => (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+            <Button {...args} appearance="pill">
+                Pill
+            </Button>
+            <Button
+                {...args}
+                appearance="pill"
+                startIcon={<span aria-hidden="true">★</span>}
+            >
+                With Icon
+            </Button>
+            <Button {...args} appearance="pill" isDisabled>
+                Disabled Pill
+            </Button>
+        </div>
+    ),
+};
+
+export const States: StoryObj<typeof Button> = {
+    render: (args) => (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+            <Button {...args} data-testid="default">
+                Default
+            </Button>
+            <Button {...args} data-testid="focus">
+                Focus
+            </Button>
+            <Button {...args} data-testid="hover">
+                Hover
+            </Button>
+            <Button {...args} aria-pressed="true">
+                Pressed
+            </Button>
+            <Button {...args} isDisabled>
+                Disabled
+            </Button>
+        </div>
+    ),
+    play: async ({ canvasElement, args }) => {
+        const canvas = within(canvasElement);
+        const defaultButton = canvas.getByTestId("default");
+        const focusButton = canvas.getByTestId("focus");
+        const hoverButton = canvas.getByTestId("hover");
+
+        defaultButton.focus();
+        await userEvent.tab();
+
+        await userEvent.hover(hoverButton);
+        await expect(hoverButton).toHaveAttribute("data-hovered");
+    },
+};
+
 export const Disabled: StoryObj<typeof Button> = {
     args: {
         isDisabled: true,
