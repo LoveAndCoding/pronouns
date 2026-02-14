@@ -16,6 +16,8 @@ const motifFamilies = [
     { label: "Royal", varName: "--royal" },
     { label: "Rosey", varName: "--rosey" },
     { label: "Grass", varName: "--grass" },
+    { label: "Gray", varName: "--gray" },
+    { label: "Blue Gray", varName: "--blue-gray" },
 ] as const;
 
 const motifSteps = [

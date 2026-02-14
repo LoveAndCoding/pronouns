@@ -1,3 +1,79 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+    margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        interpolate-size: allow-keywords;
+    }
+}
+
+body {
+    /* 4. Add accessible line-height */
+    line-height: 1.5;
+    /* 5. Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+    text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+    isolation: isolate;
+}
+
 :root {
     color-scheme: light dark;
     /* Base colors (600 values) */
@@ -159,7 +235,15 @@
     --color-text-muted: var(--color-gray-1200);
     --color-border-subtle: var(--color-gray-300);
     --color-border-strong: var(--color-gray-500);
-    --color-footer-bg: var(--color-gray-2000);
+    --color-footer-bg: radial-gradient(
+        ellipse at top,
+        var(--color-gray-2000) 75%,
+        var(--color-gray-1800) 100%
+    );
+    --color-footer-text: var(--color-gray-400);
+    --color-footer-link: var(--color-gray-400);
+    --color-footer-link-hover: var(--color-gray-100);
+    --color-footer-link-focus: var(--color-gray-100);
 
     --color-brand-700: oklch(
         from var(--rosey) var(--lightness-700) var(--chroma-700) h

@@ -1,0 +1,32 @@
+.list {
+    align-content: start;
+    display: grid;
+    gap: var(--space-2);
+    grid-auto-rows: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.item {
+    margin: 0;
+}
+
+.link {
+    color: var(--color-footer-link);
+    text-decoration: none;
+}
+
+.link[data-hovered] {
+    color: var(--color-footer-link-hover);
+    text-decoration: underline;
+}
+
+.link[data-focus-visible] {
+    outline: 2px solid var(--color-footer-link-focus);
+    outline-offset: 2px;
+}
+
+.text {
+    color: var(--color-footer-text);
+}

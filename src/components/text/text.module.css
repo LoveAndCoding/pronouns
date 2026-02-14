@@ -6,6 +6,13 @@
     letter-spacing: var(--paragraph-letter-spacing);
 }
 
+.extra-small-paragraph,
+.small-paragraph,
+.paragraph,
+.large-paragraph {
+    font-family: var(--font-serif);
+}
+
 .extra-small-paragraph {
     color: var(--color-text-muted);
     font-size: var(--extra-small-paragraph-font-size);
