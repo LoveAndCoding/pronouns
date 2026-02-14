@@ -156,7 +156,7 @@
     --color-page-bg: var(--color-gray-100);
     --color-surface: var(--color-gray-100);
     --color-text-primary: var(--color-gray-2000);
-    --color-text-muted: var(--color-gray-1400);
+    --color-text-muted: var(--color-gray-1200);
     --color-border-subtle: var(--color-gray-300);
     --color-border-strong: var(--color-gray-500);
     --color-footer-bg: var(--color-gray-2000);
@@ -224,6 +224,59 @@
     --large-paragraph-font-size: 20px;
     --large-paragraph-line-height: 30px;
 
+    /* Typography – Display */
+    --display-letter-spacing: 0;
+    --display-font-size: 72px;
+    --display-line-height: 72px;
+    --display-font-weight: 900;
+
+    /* Typography – Heading */
+    --title-letter-spacing: 0;
+    --title-font-size: 36px;
+    --title-font-weight: 900;
+    --title-line-height: 40px;
+
+    /* Typography – Subheading */
+    --subtitle-letter-spacing: 0;
+    --subtitle-font-size: 24px;
+    --subtitle-line-height: 32px;
+
+    /* Typography - Heading Level 1 */
+    --heading-1-letter-spacing: 0;
+    --heading-1-font-size: 48px;
+    --heading-1-line-height: 48px;
+    --heading-1-font-weight: 900;
+
+    /* Typography - Heading Level 2 */
+    --heading-2-letter-spacing: 0;
+    --heading-2-font-size: 30px;
+    --heading-2-line-height: 36px;
+    --heading-2-font-weight: 900;
+
+    /* Typography - Heading Level 3 */
+    --heading-3-letter-spacing: 0;
+    --heading-3-font-size: 24px;
+    --heading-3-line-height: 32px;
+    --heading-3-font-weight: 700;
+
+    /* Typography - Heading Level 4 */
+    --heading-4-letter-spacing: 0;
+    --heading-4-font-size: 20px;
+    --heading-4-line-height: 28px;
+    --heading-4-font-weight: 700;
+
+    /* Typography - Heading Level 5 */
+    --heading-5-letter-spacing: 0;
+    --heading-5-font-size: 18px;
+    --heading-5-line-height: 28px;
+    --heading-5-font-weight: 700;
+
+    /* Typography - Heading Level 6 */
+    --heading-6-letter-spacing: 0;
+    --heading-6-font-size: 16px;
+    --heading-6-line-height: 24px;
+    --heading-6-font-weight: 900;
+
     /* Inline Block */
     --inline-block-padding-x: 12px;
     --inline-block-padding-y: 8px;
@@ -250,6 +303,7 @@
     --radius-button-md: 10px;
     --radius-button-lg: 16px;
     --radius-button-xl: 22px;
+    --radius-full: 9999px;
 
     --ring-button-xs: 4px;
     --ring-button-sm: 4px;
@@ -280,6 +334,9 @@
 
     /* Font family (Serif) */
     --font-serif: Laila;
+    --font-sans: Nunito;
+    --font-handwriting: Caveat;
+    --font-monospace: Inconsolata;
 }
 
 @media (prefers-color-scheme: dark) {
