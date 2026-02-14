@@ -1,0 +1,22 @@
+.section {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+}
+
+.body {
+    color: var(--color-text-muted);
+    margin: 0;
+    max-width: 680px;
+    text-wrap: balance;
+    text-wrap: pretty;
+}
+
+.action {
+    margin-top: var(--space-4);
+}

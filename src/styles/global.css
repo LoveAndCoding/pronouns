@@ -282,9 +282,40 @@
     --inline-block-padding-y: 8px;
     --inline-block-radius: 4px;
 
-    /* Spacing */
-    --space-page-padding-y: 16px;
-    --space-layer-1-padding-x: 12px;
+    /* Spacing - Core */
+    --space-0_5: 2px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 40px;
+    --space-8: 48px;
+    --space-9: 56px;
+    --space-10: 64px;
+    --space-11: 72px;
+    --space-12: 80px;
+    --space-13: 88px;
+    --space-14: 96px;
+    --space-15: 104px;
+    --space-16: 112px;
+    --space-17: 120px;
+    --space-18: 128px;
+
+    /* Spacing - Semantic */
+    --space-page-padding-x: var(--space-5);
+    --space-page-padding-y: var(--space-4);
+    --space-page-gap: var(--space-6);
+    --space-layer-1-padding-x: var(--space-3);
+    --space-layer-1-padding-y: var(--space-2);
+    --space-layer-1-gap: var(--space-2);
+    --space-layer-2-padding-x: var(--space-2);
+    --space-layer-2-padding-y: var(--space-2);
+    --space-layer-2-gap: var(--space-2);
+
+    /* Sizing */
+    --size-container-max-width: 1216px;
 
     /* Button sizing (from Figma 19-71) */
     --space-button-padding-x-xs: 8px;
@@ -311,25 +342,35 @@
     --ring-button-lg: 8px;
     --ring-button-xl: 8px;
 
-    --shadow-button-xs: 0px 1px 1px 0px rgba(13, 12, 13, 0.2),
+    --shadow-button-xs:
+        0px 1px 1px 0px rgba(13, 12, 13, 0.2),
         0px 3px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-xs-pressed: 0px 3px 1px 0px rgba(13, 12, 13, 0.2),
+    --shadow-button-xs-pressed:
+        0px 3px 1px 0px rgba(13, 12, 13, 0.2),
         0px 5px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-sm: 0px 2px 1px 0px rgba(13, 12, 13, 0.2),
+    --shadow-button-sm:
+        0px 2px 1px 0px rgba(13, 12, 13, 0.2),
         0px 3px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-sm-pressed: 0px 4px 1px 0px rgba(13, 12, 13, 0.25),
+    --shadow-button-sm-pressed:
+        0px 4px 1px 0px rgba(13, 12, 13, 0.25),
         0px 3px 12px 0px rgba(13, 12, 13, 0.12);
-    --shadow-button-md: 0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+    --shadow-button-md:
+        0px 3px 2px 0px rgba(13, 12, 13, 0.2),
         0px 3px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-md-pressed: 0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+    --shadow-button-md-pressed:
+        0px 4px 2px 0px rgba(13, 12, 13, 0.25),
         0px 3px 12px 0px rgba(13, 12, 13, 0.12);
-    --shadow-button-lg: 0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+    --shadow-button-lg:
+        0px 3px 2px 0px rgba(13, 12, 13, 0.2),
         0px 5px 16px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-lg-pressed: 0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+    --shadow-button-lg-pressed:
+        0px 4px 2px 0px rgba(13, 12, 13, 0.25),
         0px 5px 16px 0px rgba(13, 12, 13, 0.12);
-    --shadow-button-xl: 0px 4px 1px 0px rgba(13, 12, 13, 0.25),
+    --shadow-button-xl:
+        0px 4px 1px 0px rgba(13, 12, 13, 0.25),
         0px 4px 18px 0px rgba(13, 12, 13, 0.1);
-    --shadow-button-xl-pressed: 0px 6px 1px 0px rgba(13, 12, 13, 0.25),
+    --shadow-button-xl-pressed:
+        0px 6px 1px 0px rgba(13, 12, 13, 0.25),
         0px 4px 18px 0px rgba(13, 12, 13, 0.15);
 
     /* Font family (Serif) */
@@ -337,6 +378,62 @@
     --font-sans: Nunito;
     --font-handwriting: Caveat;
     --font-monospace: Inconsolata;
+}
+
+@media (width >= 768px) {
+    :root {
+        --space-page-padding-x: var(--space-3);
+        --space-page-padding-y: var(--space-4);
+        --space-page-gap: var(--space-6);
+        --space-layer-1-padding-x: var(--space-4);
+        --space-layer-1-padding-y: var(--space-3);
+        --space-layer-1-gap: var(--space-3);
+        --space-layer-2-padding-x: var(--space-3);
+        --space-layer-2-padding-y: var(--space-3);
+        --space-layer-2-gap: var(--space-3);
+    }
+}
+
+@media (width >= 1024px) {
+    :root {
+        --space-page-padding-x: var(--space-4);
+        --space-page-padding-y: var(--space-5);
+        --space-page-gap: var(--space-7);
+        --space-layer-1-padding-x: var(--space-5);
+        --space-layer-1-padding-y: var(--space-4);
+        --space-layer-1-gap: var(--space-4);
+        --space-layer-2-padding-x: var(--space-4);
+        --space-layer-2-padding-y: var(--space-4);
+        --space-layer-2-gap: var(--space-4);
+    }
+}
+
+@media (width >= 1280px) {
+    :root {
+        --space-page-padding-x: var(--space-5);
+        --space-page-padding-y: var(--space-6);
+        --space-page-gap: var(--space-8);
+        --space-layer-1-padding-x: var(--space-6);
+        --space-layer-1-padding-y: var(--space-5);
+        --space-layer-1-gap: var(--space-5);
+        --space-layer-2-padding-x: var(--space-5);
+        --space-layer-2-padding-y: var(--space-5);
+        --space-layer-2-gap: var(--space-5);
+    }
+}
+
+@media (width >= 1440px) {
+    :root {
+        --space-page-padding-x: var(--space-6);
+        --space-page-padding-y: var(--space-7);
+        --space-page-gap: var(--space-9);
+        --space-layer-1-padding-x: var(--space-7);
+        --space-layer-1-padding-y: var(--space-6);
+        --space-layer-1-gap: var(--space-6);
+        --space-layer-2-padding-x: var(--space-6);
+        --space-layer-2-padding-y: var(--space-6);
+        --space-layer-2-gap: var(--space-6);
+    }
 }
 
 @media (prefers-color-scheme: dark) {
