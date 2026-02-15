@@ -23,7 +23,7 @@ export type ButtonMotif =
 export interface ButtonProps extends AriaButtonProps {
     treatment?: ButtonTreatment;
     size?: ButtonSize;
-    motif?: ButtonMotif;
+    motif?: ButtonMotif | "inherit";
     appearance?: "default" | "pill";
     startIcon?: ReactNode;
     endIcon?: ReactNode;
@@ -59,7 +59,7 @@ export const Button = ({
             "data-size": size,
             "data-appearance": appearance,
         },
-        useMotif(motif),
+        motif === "inherit" ? undefined : useMotif(motif),
     );
 
     return (

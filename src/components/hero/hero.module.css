@@ -1,0 +1,19 @@
+.hero {
+    display: grid;
+    gap: var(--space-layer-1-gap);
+    justify-items: center;
+    text-align: center;
+}
+
+.highlight {
+    color: var(--color-motif);
+}
+
+.subtitle {
+    max-width: 720px;
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-layer-1-gap);
+}
