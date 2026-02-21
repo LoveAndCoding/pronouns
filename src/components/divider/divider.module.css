@@ -1,0 +1,9 @@
+@layer atom {
+    .divider {
+        background-color: var(--motif-1200);
+        border: none;
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-xs);
+        height: 2px;
+    }
+}
