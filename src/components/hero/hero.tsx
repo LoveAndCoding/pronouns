@@ -1,4 +1,5 @@
-import type { ElementType, HTMLAttributes, ReactNode } from "react";
+"use client";
+import type { ElementType, HTMLAttributes } from "react";
 import { mergeProps } from "react-aria";
 
 import styles from "./hero.module.css";
@@ -7,21 +8,10 @@ import { useMotif } from "@/hooks/use-motif";
 import { Button } from "../button/button";
 
 export interface HeroProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
-    title: ReactNode;
-    subtitle: ReactNode;
-    primaryAction?: ReactNode;
-    secondaryAction?: ReactNode;
     as?: ElementType;
 }
 
-export function Hero({
-    title,
-    subtitle,
-    primaryAction,
-    secondaryAction,
-    as,
-    ...otherProps
-}: HeroProps) {
+export function Hero({ as, ...otherProps }: HeroProps) {
     const Component = as ?? "section";
     const mergedProps = mergeProps(
         otherProps,

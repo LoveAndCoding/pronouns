@@ -1,230 +1,234 @@
-.button {
-    align-items: center;
-    background-color: var(--button-surface);
-    border: 1px solid transparent;
-    border-radius: var(--button-radius);
-    box-shadow: var(--button-shadow);
-    color: var(--button-text);
-    cursor: pointer;
-    display: inline-flex;
-    font-family: var(--font-serif, serif);
-    font-size: var(--button-font-size);
-    font-weight: var(--button-font-weight);
-    justify-content: center;
-    letter-spacing: var(--button-letter-spacing);
-    line-height: var(--button-line-height);
-    padding: var(--button-padding-y) var(--button-padding-x);
-    text-decoration: none;
-    transition:
-        background-color 120ms ease,
-        box-shadow 120ms ease,
-        color 120ms ease,
-        border-color 120ms ease;
-    --button-fill-bg: var(--motif-1100);
-    --button-fill-bg-hover: var(--motif-1300);
-    --button-fill-bg-pressed: var(--motif-1400);
-    --button-fill-bg-focus: var(--motif-1400);
-    --button-fill-text: var(--motif-100);
-    --button-text: var(--motif-1200);
-    --button-text-hover: var(--motif-1300);
-    --button-text-pressed: var(--motif-1500);
-    --button-border: var(--motif-1000);
-    --button-border-hover: var(--motif-1100);
-    --button-border-pressed: var(--motif-1100);
-    --button-surface-outline: var(--color-base);
-    --button-surface-outline-hover: var(--motif-200);
-    --button-surface-outline-pressed: var(--motif-300);
-    --button-surface-text: var(--color-base);
-    --button-surface-text-hover: var(--motif-100);
-    --button-surface-text-pressed: var(--motif-300);
-    --button-focus-ring-fill: var(--motif-700);
-    --button-focus-ring-outline: var(--motif-800);
-    --button-disabled-fill-bg: var(--motif-800);
-    --button-disabled-fill-text: var(--color-base);
-    --button-disabled-surface: var(--color-base);
-    --button-disabled-text: var(--color-blue-gray-800);
-    --button-disabled-border: var(--color-blue-gray-700);
-}
+@layer atom {
+    .button {
+        align-items: center;
+        background-color: var(--button-surface);
+        border: 1px solid transparent;
+        border-radius: var(--button-radius);
+        box-shadow: var(--button-shadow);
+        color: var(--button-text);
+        cursor: pointer;
+        display: inline-flex;
+        font-family: var(--font-serif, serif);
+        font-size: var(--button-font-size);
+        font-weight: var(--button-font-weight);
+        justify-content: center;
+        letter-spacing: var(--button-letter-spacing);
+        line-height: var(--button-line-height);
+        padding: var(--button-padding-y) var(--button-padding-x);
+        text-decoration: none;
+        transition:
+            background-color 120ms ease,
+            box-shadow 120ms ease,
+            color 120ms ease,
+            border-color 120ms ease;
+        --button-fill-bg: var(--motif-1100);
+        --button-fill-bg-hover: var(--motif-1300);
+        --button-fill-bg-pressed: var(--motif-1400);
+        --button-fill-bg-focus: var(--motif-1400);
+        --button-fill-text: var(--motif-100);
+        --button-text: var(--motif-1200);
+        --button-text-hover: var(--motif-1300);
+        --button-text-pressed: var(--motif-1500);
+        --button-border: var(--motif-1000);
+        --button-border-hover: var(--motif-1100);
+        --button-border-pressed: var(--motif-1100);
+        --button-surface-outline: var(--color-base);
+        --button-surface-outline-hover: var(--motif-200);
+        --button-surface-outline-pressed: var(--motif-300);
+        --button-surface-text: var(--color-base);
+        --button-surface-text-hover: var(--motif-100);
+        --button-surface-text-pressed: var(--motif-300);
+        --button-focus-ring-fill: var(--motif-700);
+        --button-focus-ring-outline: var(--motif-800);
+        --button-disabled-fill-bg: var(--motif-800);
+        --button-disabled-fill-text: var(--color-base);
+        --button-disabled-surface: var(--color-base);
+        --button-disabled-text: var(--color-blue-gray-800);
+        --button-disabled-border: var(--color-blue-gray-700);
+    }
 
-.content {
-    align-items: center;
-    display: inline-flex;
-    gap: var(--space-2);
-}
+    .content {
+        align-items: center;
+        display: inline-flex;
+        gap: var(--space-2);
+    }
 
-.label {
-    display: inline-block;
-}
+    .label {
+        display: inline-block;
+    }
 
-.icon {
-    align-items: center;
-    display: inline-flex;
-    justify-content: center;
-}
+    .icon {
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+    }
 
-.button:disabled,
-.button[data-disabled] {
-    cursor: not-allowed;
-    opacity: 0.6;
-}
+    .button:disabled,
+    .button[data-disabled] {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
 
-/* Size mappings */
-.xs {
-    --button-padding-x: var(--space-button-padding-x-xs);
-    --button-padding-y: var(--space-button-padding-y-xs);
-    --button-radius: var(--radius-button-xs);
-    --button-shadow: var(--shadow-button-xs);
-    --button-shadow-pressed: var(--shadow-button-xs-pressed);
-    --button-ring: var(--ring-button-xs);
-    --button-font-size: var(--extra-small-paragraph-font-size);
-    --button-line-height: var(--extra-small-paragraph-line-height);
-    --button-letter-spacing: var(--extra-small-paragraph-letter-spacing);
-    --button-font-weight: 600;
-}
+    /* Size mappings */
+    .xs {
+        --button-padding-x: var(--space-button-padding-x-xs);
+        --button-padding-y: var(--space-button-padding-y-xs);
+        --button-radius: var(--radius-button-xs);
+        --button-shadow: var(--shadow-button-xs);
+        --button-shadow-pressed: var(--shadow-button-xs-pressed);
+        --button-ring: var(--ring-button-xs);
+        --button-font-size: var(--extra-small-paragraph-font-size);
+        --button-line-height: var(--extra-small-paragraph-line-height);
+        --button-letter-spacing: var(--extra-small-paragraph-letter-spacing);
+        --button-font-weight: 600;
+    }
 
-.sm {
-    --button-padding-x: var(--space-button-padding-x-sm);
-    --button-padding-y: var(--space-button-padding-y-sm);
-    --button-radius: var(--radius-button-sm);
-    --button-shadow: var(--shadow-button-sm);
-    --button-shadow-pressed: var(--shadow-button-sm-pressed);
-    --button-ring: var(--ring-button-sm);
-    --button-font-size: var(--small-paragraph-font-size);
-    --button-line-height: var(--small-paragraph-line-height);
-    --button-letter-spacing: var(--small-paragraph-letter-spacing);
-    --button-font-weight: 600;
-}
+    .sm {
+        --button-padding-x: var(--space-button-padding-x-sm);
+        --button-padding-y: var(--space-button-padding-y-sm);
+        --button-radius: var(--radius-button-sm);
+        --button-shadow: var(--shadow-button-sm);
+        --button-shadow-pressed: var(--shadow-button-sm-pressed);
+        --button-ring: var(--ring-button-sm);
+        --button-font-size: var(--small-paragraph-font-size);
+        --button-line-height: var(--small-paragraph-line-height);
+        --button-letter-spacing: var(--small-paragraph-letter-spacing);
+        --button-font-weight: 600;
+    }
 
-.md {
-    --button-padding-x: var(--space-button-padding-x-md);
-    --button-padding-y: var(--space-button-padding-y-md);
-    --button-radius: var(--radius-button-md);
-    --button-shadow: var(--shadow-button-md);
-    --button-shadow-pressed: var(--shadow-button-md-pressed);
-    --button-ring: var(--ring-button-md);
-    --button-font-size: var(--paragraph-font-size);
-    --button-line-height: var(--paragraph-line-height);
-    --button-letter-spacing: var(--paragraph-letter-spacing);
-    --button-font-weight: 400;
-}
+    .md {
+        --button-padding-x: var(--space-button-padding-x-md);
+        --button-padding-y: var(--space-button-padding-y-md);
+        --button-radius: var(--radius-button-md);
+        --button-shadow: var(--shadow-button-md);
+        --button-shadow-pressed: var(--shadow-button-md-pressed);
+        --button-ring: var(--ring-button-md);
+        --button-font-size: var(--paragraph-font-size);
+        --button-line-height: var(--paragraph-line-height);
+        --button-letter-spacing: var(--paragraph-letter-spacing);
+        --button-font-weight: 400;
+    }
 
-.lg {
-    --button-padding-x: var(--space-button-padding-x-lg);
-    --button-padding-y: var(--space-button-padding-y-lg);
-    --button-radius: var(--radius-button-lg);
-    --button-shadow: var(--shadow-button-lg);
-    --button-shadow-pressed: var(--shadow-button-lg-pressed);
-    --button-ring: var(--ring-button-lg);
-    --button-font-size: var(--large-paragraph-font-size);
-    --button-line-height: var(--large-paragraph-line-height);
-    --button-letter-spacing: var(--large-paragraph-letter-spacing);
-    --button-font-weight: 400;
-}
+    .lg {
+        --button-padding-x: var(--space-button-padding-x-lg);
+        --button-padding-y: var(--space-button-padding-y-lg);
+        --button-radius: var(--radius-button-lg);
+        --button-shadow: var(--shadow-button-lg);
+        --button-shadow-pressed: var(--shadow-button-lg-pressed);
+        --button-ring: var(--ring-button-lg);
+        --button-font-size: var(--large-paragraph-font-size);
+        --button-line-height: var(--large-paragraph-line-height);
+        --button-letter-spacing: var(--large-paragraph-letter-spacing);
+        --button-font-weight: 400;
+    }
 
-.xl {
-    --button-padding-x: var(--space-button-padding-x-xl);
-    --button-padding-y: var(--space-button-padding-y-xl);
-    --button-radius: var(--radius-button-xl);
-    --button-shadow: var(--shadow-button-xl);
-    --button-shadow-pressed: var(--shadow-button-xl-pressed);
-    --button-ring: var(--ring-button-xl);
-    --button-font-size: var(--large-paragraph-font-size);
-    --button-line-height: var(--large-paragraph-line-height);
-    --button-letter-spacing: var(--large-paragraph-letter-spacing);
-    --button-font-weight: 600;
-}
+    .xl {
+        --button-padding-x: var(--space-button-padding-x-xl);
+        --button-padding-y: var(--space-button-padding-y-xl);
+        --button-radius: var(--radius-button-xl);
+        --button-shadow: var(--shadow-button-xl);
+        --button-shadow-pressed: var(--shadow-button-xl-pressed);
+        --button-ring: var(--ring-button-xl);
+        --button-font-size: var(--large-paragraph-font-size);
+        --button-line-height: var(--large-paragraph-line-height);
+        --button-letter-spacing: var(--large-paragraph-letter-spacing);
+        --button-font-weight: 600;
+    }
 
-/* Treatments */
-.fill {
-    background-color: var(--button-fill-bg);
-    color: var(--button-fill-text);
-}
+    /* Treatments */
+    .fill {
+        background-color: var(--button-fill-bg);
+        color: var(--button-fill-text);
+    }
 
-.fill[data-hovered] {
-    background-color: var(--button-fill-bg-hover);
-}
+    .fill[data-hovered] {
+        background-color: var(--button-fill-bg-hover);
+    }
 
-.fill[data-pressed],
-.fill[aria-pressed="true"] {
-    background-color: var(--button-fill-bg-pressed);
-    box-shadow: var(--button-shadow-pressed);
-}
+    .fill[data-pressed],
+    .fill[aria-pressed="true"] {
+        background-color: var(--button-fill-bg-pressed);
+        box-shadow: var(--button-shadow-pressed);
+    }
 
-.fill[data-focus-visible] {
-    background-color: var(--button-fill-bg-focus);
-    box-shadow: var(--button-shadow);
-    outline: var(--button-ring) solid var(--button-focus-ring-fill);
-}
+    .fill[data-focus-visible] {
+        background-color: var(--button-fill-bg-focus);
+        box-shadow: var(--button-shadow);
+        outline: var(--button-ring) solid var(--button-focus-ring-fill);
+    }
 
-.fill:disabled,
-.fill[data-disabled] {
-    background-color: var(--button-disabled-fill-bg);
-    color: var(--button-disabled-fill-text);
-}
+    .fill:disabled,
+    .fill[data-disabled] {
+        background-color: var(--button-disabled-fill-bg);
+        color: var(--button-disabled-fill-text);
+    }
 
-.outline {
-    background-color: var(--button-surface-outline);
-    border-color: var(--button-border);
-    color: var(--button-text);
-}
+    .outline {
+        background-color: var(--button-surface-outline);
+        border-color: var(--button-border);
+        color: var(--button-text);
+    }
 
-.outline[data-hovered] {
-    background-color: var(--button-surface-outline-hover);
-    border-color: var(--button-border-hover);
-    color: var(--button-text-hover);
-}
+    .outline[data-hovered] {
+        background-color: var(--button-surface-outline-hover);
+        border-color: var(--button-border-hover);
+        color: var(--button-text-hover);
+    }
 
-.outline[data-pressed],
-.outline[aria-pressed="true"] {
-    background-color: var(--button-surface-outline-pressed);
-    border-color: var(--button-border-pressed);
-    color: var(--button-text-pressed);
-    box-shadow: var(--button-shadow-pressed);
-}
+    .outline[data-pressed],
+    .outline[aria-pressed="true"] {
+        background-color: var(--button-surface-outline-pressed);
+        border-color: var(--button-border-pressed);
+        color: var(--button-text-pressed);
+        box-shadow: var(--button-shadow-pressed);
+    }
 
-.outline[data-focus-visible] {
-    background-color: var(--button-surface-outline-hover);
-    box-shadow: var(--button-shadow);
-    outline: var(--button-ring) solid var(--button-focus-ring-outline);
-}
+    .outline[data-focus-visible] {
+        background-color: var(--button-surface-outline-hover);
+        box-shadow: var(--button-shadow);
+        outline: var(--button-ring) solid var(--button-focus-ring-outline);
+    }
 
-.outline:disabled,
-.outline[data-disabled] {
-    background-color: var(--button-disabled-surface);
-    border-color: var(--button-disabled-border);
-    color: var(--button-disabled-text);
-}
+    .outline:disabled,
+    .outline[data-disabled] {
+        background-color: var(--button-disabled-surface);
+        border-color: var(--button-disabled-border);
+        color: var(--button-disabled-text);
+    }
 
-.text {
-    background-color: var(--button-surface-text);
-    border-color: transparent;
-    color: var(--button-text);
-}
+    .text {
+        background-color: var(--button-surface-text);
+        border-color: transparent;
+        box-shadow: none;
+        color: var(--button-text);
+    }
 
-.text[data-hovered] {
-    background-color: var(--button-surface-text-hover);
-    color: var(--button-text-hover);
-}
+    .text[data-hovered] {
+        background-color: var(--button-surface-text-hover);
+        box-shadow: var(--button-shadow);
+        color: var(--button-text-hover);
+    }
 
-.text[data-pressed],
-.text[aria-pressed="true"] {
-    background-color: var(--button-surface-text-pressed);
-    color: var(--button-text-pressed);
-    box-shadow: var(--button-shadow-pressed);
-}
+    .text[data-pressed],
+    .text[aria-pressed="true"] {
+        background-color: var(--button-surface-text-pressed);
+        color: var(--button-text-pressed);
+        box-shadow: var(--button-shadow-pressed);
+    }
 
-.text[data-focus-visible] {
-    background-color: var(--button-surface-text-hover);
-    box-shadow: var(--button-shadow);
-    outline: var(--button-ring) solid var(--button-focus-ring-outline);
-}
+    .text[data-focus-visible] {
+        background-color: var(--button-surface-text-hover);
+        box-shadow: var(--button-shadow);
+        outline: var(--button-ring) solid var(--button-focus-ring-outline);
+    }
 
-.text:disabled,
-.text[data-disabled] {
-    background-color: var(--button-disabled-surface);
-    color: var(--button-disabled-text);
-}
+    .text:disabled,
+    .text[data-disabled] {
+        background-color: var(--button-disabled-surface);
+        color: var(--button-disabled-text);
+    }
 
-.pill {
-    --button-radius: var(--radius-full);
+    .pill {
+        --button-radius: var(--radius-full);
+    }
 }

@@ -1,3 +1,4 @@
+"use client";
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import { mergeProps } from "react-aria";
 

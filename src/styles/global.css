@@ -1,556 +1,126 @@
-/* 1. Use a more-intuitive box-sizing model */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+@layer reset, base, atom, molecule, organism, template, page;
 
-/* 2. Remove default margin */
-*:not(dialog) {
-    margin: 0;
-}
-
-/* 3. Enable keyword animations */
-@media (prefers-reduced-motion: no-preference) {
-    html {
-        interpolate-size: allow-keywords;
+@layer reset {
+    /* 1. Use a more-intuitive box-sizing model */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
     }
-}
 
-body {
-    /* 4. Add accessible line-height */
-    line-height: 1.5;
-    /* 5. Improve text rendering */
-    -webkit-font-smoothing: antialiased;
-}
+    /* 2. Remove default margin */
+    *:not(dialog) {
+        margin: 0;
+    }
 
-/* 6. Improve media defaults */
-img,
-picture,
-video,
-canvas,
-svg {
-    display: block;
-    max-width: 100%;
-}
+    /* 3. Enable keyword animations */
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            interpolate-size: allow-keywords;
+        }
+    }
 
-/* 7. Inherit fonts for form controls */
-input,
-button,
-textarea,
-select {
-    font: inherit;
-}
+    body {
+        /* 4. Add accessible line-height */
+        line-height: 1.5;
+        /* 5. Improve text rendering */
+        -webkit-font-smoothing: antialiased;
+    }
 
-/* 8. Avoid text overflows */
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    overflow-wrap: break-word;
-}
+    /* 6. Improve media defaults */
+    img,
+    picture,
+    video,
+    canvas,
+    svg {
+        display: block;
+        max-width: 100%;
+    }
 
-/* 9. Improve line wrapping */
-p {
-    text-wrap: pretty;
-}
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    text-wrap: balance;
-}
+    /* 7. Inherit fonts for form controls */
+    input,
+    button,
+    textarea,
+    select {
+        font: inherit;
+    }
 
-/*
+    /* 8. Avoid text overflows */
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        overflow-wrap: break-word;
+    }
+
+    /* 9. Improve line wrapping */
+    p {
+        text-wrap: pretty;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        text-wrap: balance;
+    }
+
+    /*
   10. Create a root stacking context
 */
-#root,
-#__next {
-    isolation: isolate;
-}
-
-:root {
-    color-scheme: light dark;
-    /* Base colors (600 values) */
-    --color-motif: var(--soul);
-    --gray: oklch(from #69646d l c h);
-    --blue-gray: oklch(from #6a828b l c h);
-    --soul: oklch(from #0372d3 l c h);
-    --heart: oklch(from #d63854 l c h);
-    --orangesicle: oklch(from #cf7012 l c h);
-    --lemon: oklch(from #f2da02 l c h);
-    --royal: oklch(from #b538d6 l c h);
-    --rosey: oklch(from #d64b95 l c h);
-    --grass: oklch(from #3dab3a l c h);
-
-    /* Lightness scale (100–2000) */
-    --lightness-100: 100%;
-    --lightness-200: 97%;
-    --lightness-300: 93%;
-    --lightness-400: 89%;
-    --lightness-500: 85%;
-    --lightness-600: 80%;
-    --lightness-700: 75%;
-    --lightness-800: 69%;
-    --lightness-900: 63%;
-    --lightness-1000: 50%;
-    --lightness-1100: 45%;
-    --lightness-1200: 40%;
-    --lightness-1300: 35%;
-    --lightness-1400: 30%;
-    --lightness-1500: 24%;
-    --lightness-1600: 19%;
-    --lightness-1700: 14%;
-    --lightness-1800: 10%;
-    --lightness-1900: 6%;
-    --lightness-2000: 1%;
-
-    /* Chroma scale */
-    --chroma-100: calc(l * c * 0.2);
-    --chroma-200: calc(l * c * 0.45);
-    --chroma-300: calc(l * c * 0.6);
-    --chroma-400: calc(l * c * 0.75);
-    --chroma-500: calc(l * c * 0.9);
-    --chroma-600: c;
-    --chroma-700: c;
-    --chroma-800: c;
-    --chroma-900: c;
-    --chroma-1000: c;
-    --chroma-1100: c;
-    --chroma-1200: c;
-    --chroma-1300: c;
-    --chroma-1400: c;
-    --chroma-1500: c;
-    --chroma-1600: c;
-    --chroma-1700: c;
-    --chroma-1800: c;
-    --chroma-1900: c;
-    --chroma-2000: c;
-
-    /* Gray scale */
-    --color-gray-100: oklch(from var(--gray) var(--lightness-100) c h);
-    --color-gray-200: oklch(from var(--gray) var(--lightness-200) c h);
-    --color-gray-300: oklch(from var(--gray) var(--lightness-300) c h);
-    --color-gray-400: oklch(from var(--gray) var(--lightness-400) c h);
-    --color-gray-500: oklch(from var(--gray) var(--lightness-500) c h);
-    --color-gray-600: oklch(from var(--gray) var(--lightness-600) c h);
-    --color-gray-700: oklch(from var(--gray) var(--lightness-700) c h);
-    --color-gray-800: oklch(from var(--gray) var(--lightness-800) c h);
-    --color-gray-900: oklch(from var(--gray) var(--lightness-900) c h);
-    --color-gray-1000: oklch(from var(--gray) var(--lightness-1000) c h);
-    --color-gray-1100: oklch(from var(--gray) var(--lightness-1100) c h);
-    --color-gray-1200: oklch(from var(--gray) var(--lightness-1200) c h);
-    --color-gray-1300: oklch(from var(--gray) var(--lightness-1300) c h);
-    --color-gray-1400: oklch(from var(--gray) var(--lightness-1400) c h);
-    --color-gray-1500: oklch(from var(--gray) var(--lightness-1500) c h);
-    --color-gray-1600: oklch(from var(--gray) var(--lightness-1600) c h);
-    --color-gray-1700: oklch(from var(--gray) var(--lightness-1700) c h);
-    --color-gray-1800: oklch(from var(--gray) var(--lightness-1800) c h);
-    --color-gray-1900: oklch(from var(--gray) var(--lightness-1900) c h);
-    --color-gray-2000: oklch(from var(--gray) var(--lightness-2000) c h);
-
-    /* Blue gray scale */
-    --color-blue-gray-100: oklch(
-        from var(--blue-gray) var(--lightness-100) var(--chroma-100) h
-    );
-    --color-blue-gray-200: oklch(
-        from var(--blue-gray) var(--lightness-200) var(--chroma-200) h
-    );
-    --color-blue-gray-300: oklch(
-        from var(--blue-gray) var(--lightness-300) var(--chroma-300) h
-    );
-    --color-blue-gray-400: oklch(
-        from var(--blue-gray) var(--lightness-400) var(--chroma-400) h
-    );
-    --color-blue-gray-500: oklch(
-        from var(--blue-gray) var(--lightness-500) var(--chroma-500) h
-    );
-    --color-blue-gray-600: oklch(
-        from var(--blue-gray) var(--lightness-600) var(--chroma-600) h
-    );
-    --color-blue-gray-700: oklch(
-        from var(--blue-gray) var(--lightness-700) var(--chroma-700) h
-    );
-    --color-blue-gray-800: oklch(
-        from var(--blue-gray) var(--lightness-800) var(--chroma-800) h
-    );
-    --color-blue-gray-900: oklch(
-        from var(--blue-gray) var(--lightness-900) var(--chroma-900) h
-    );
-    --color-blue-gray-1000: oklch(
-        from var(--blue-gray) var(--lightness-1000) var(--chroma-1000) h
-    );
-    --color-blue-gray-1100: oklch(
-        from var(--blue-gray) var(--lightness-1100) var(--chroma-1100) h
-    );
-    --color-blue-gray-1200: oklch(
-        from var(--blue-gray) var(--lightness-1200) var(--chroma-1200) h
-    );
-    --color-blue-gray-1300: oklch(
-        from var(--blue-gray) var(--lightness-1300) var(--chroma-1300) h
-    );
-    --color-blue-gray-1400: oklch(
-        from var(--blue-gray) var(--lightness-1400) var(--chroma-1400) h
-    );
-    --color-blue-gray-1500: oklch(
-        from var(--blue-gray) var(--lightness-1500) var(--chroma-1500) h
-    );
-    --color-blue-gray-1600: oklch(
-        from var(--blue-gray) var(--lightness-1600) var(--chroma-1600) h
-    );
-    --color-blue-gray-1700: oklch(
-        from var(--blue-gray) var(--lightness-1700) var(--chroma-1700) h
-    );
-    --color-blue-gray-1800: oklch(
-        from var(--blue-gray) var(--lightness-1800) var(--chroma-1800) h
-    );
-    --color-blue-gray-1900: oklch(
-        from var(--blue-gray) var(--lightness-1900) var(--chroma-1900) h
-    );
-    --color-blue-gray-2000: oklch(
-        from var(--blue-gray) var(--lightness-2000) var(--chroma-2000) h
-    );
-
-    /* UI */
-    --color-lovely-ui-white: #fcfcfc;
-    --color-lovely-ui-black: #060606;
-    --color-base: var(--color-lovely-ui-white);
-    --color-contrast: var(--color-lovely-ui-black);
-
-    /* Atoms – Typography / Meaning (from Figma 216-411) */
-    --color-typography-meaning-contrast-bold-neutral: var(
-        --color-blue-gray-100
-    );
-    --color-background-meaning-bold-neutral: var(--color-blue-gray-700);
-
-    /* Semantic colors */
-    --color-page-bg: var(--color-gray-100);
-    --color-surface: var(--color-gray-100);
-    --color-text-primary: var(--color-gray-2000);
-    --color-text-muted: var(--color-gray-1200);
-    --color-border-subtle: var(--color-gray-300);
-    --color-border-strong: var(--color-gray-500);
-    --color-footer-bg: radial-gradient(
-        ellipse at top,
-        var(--color-gray-2000) 75%,
-        var(--color-gray-1800) 100%
-    );
-    --color-footer-text: var(--color-gray-400);
-    --color-footer-link: var(--color-gray-400);
-    --color-footer-link-hover: var(--color-gray-100);
-    --color-footer-link-focus: var(--color-gray-100);
-
-    --color-brand-700: oklch(
-        from var(--rosey) var(--lightness-700) var(--chroma-700) h
-    );
-    --color-accent-violet-700: oklch(
-        from var(--royal) var(--lightness-700) var(--chroma-700) h
-    );
-    --color-accent-rose-700: oklch(
-        from var(--heart) var(--lightness-700) var(--chroma-700) h
-    );
-    --color-accent-rose-600: oklch(
-        from var(--heart) var(--lightness-600) var(--chroma-600) h
-    );
-    --color-accent-soft-rose: oklch(
-        from var(--rosey) var(--lightness-200) var(--chroma-200) h
-    );
-    --color-accent-soft-violet: oklch(
-        from var(--royal) var(--lightness-200) var(--chroma-200) h
-    );
-    --color-accent-soft-pink: oklch(
-        from var(--heart) var(--lightness-200) var(--chroma-200) h
-    );
-
-    --color-pronoun-she: light-dark(
-        oklch(from var(--rosey) var(--lightness-900) var(--chroma-900) h),
-        oklch(from var(--rosey) var(--lightness-1500) var(--chroma-1500) h)
-    );
-    --color-pronoun-he: light-dark(
-        oklch(from var(--royal) var(--lightness-900) var(--chroma-900) h),
-        oklch(from var(--royal) var(--lightness-1500) var(--chroma-1500) h)
-    );
-    --color-pronoun-they: light-dark(
-        oklch(from var(--heart) var(--lightness-900) var(--chroma-900) h),
-        oklch(from var(--heart) var(--lightness-1500) var(--chroma-1500) h)
-    );
-    --color-pronoun-other: light-dark(
-        oklch(from var(--heart) var(--lightness-1000) var(--chroma-1000) h),
-        oklch(from var(--heart) var(--lightness-1500) var(--chroma-1500) h)
-    );
-    --color-error-text: light-dark(
-        oklch(from var(--heart) var(--lightness-900) var(--chroma-900) h),
-        oklch(from var(--heart) var(--lightness-1500) var(--chroma-1500) h)
-    );
-
-    /* Typography – Extra Small Paragraph */
-    --extra-small-paragraph-letter-spacing: 0;
-    --extra-small-paragraph-font-size: 12px;
-    --extra-small-paragraph-line-height: 18px;
-
-    /* Typography – Small Paragraph */
-    --small-paragraph-letter-spacing: 0;
-    --small-paragraph-font-size: 14px;
-    --small-paragraph-line-height: 23.8px;
-
-    /* Typography – Paragraph */
-    --paragraph-letter-spacing: 0;
-    --paragraph-font-size: 16px;
-    --paragraph-line-height: 27.2px;
-
-    /* Typography – Large Paragraph */
-    --large-paragraph-letter-spacing: 0;
-    --large-paragraph-font-size: 20px;
-    --large-paragraph-line-height: 30px;
-
-    /* Typography – Display */
-    --display-letter-spacing: 0;
-    --display-font-size: 72px;
-    --display-line-height: 72px;
-    --display-font-weight: 900;
-
-    /* Typography – Heading */
-    --title-letter-spacing: 0;
-    --title-font-size: 36px;
-    --title-font-weight: 900;
-    --title-line-height: 40px;
-
-    /* Typography – Subheading */
-    --subtitle-letter-spacing: 0;
-    --subtitle-font-size: 24px;
-    --subtitle-line-height: 32px;
-
-    /* Typography - Heading Level 1 */
-    --heading-1-letter-spacing: 0;
-    --heading-1-font-size: 48px;
-    --heading-1-line-height: 48px;
-    --heading-1-font-weight: 900;
-
-    /* Typography - Heading Level 2 */
-    --heading-2-letter-spacing: 0;
-    --heading-2-font-size: 30px;
-    --heading-2-line-height: 36px;
-    --heading-2-font-weight: 900;
-
-    /* Typography - Heading Level 3 */
-    --heading-3-letter-spacing: 0;
-    --heading-3-font-size: 24px;
-    --heading-3-line-height: 32px;
-    --heading-3-font-weight: 700;
-
-    /* Typography - Heading Level 4 */
-    --heading-4-letter-spacing: 0;
-    --heading-4-font-size: 20px;
-    --heading-4-line-height: 28px;
-    --heading-4-font-weight: 700;
-
-    /* Typography - Heading Level 5 */
-    --heading-5-letter-spacing: 0;
-    --heading-5-font-size: 18px;
-    --heading-5-line-height: 28px;
-    --heading-5-font-weight: 700;
-
-    /* Typography - Heading Level 6 */
-    --heading-6-letter-spacing: 0;
-    --heading-6-font-size: 16px;
-    --heading-6-line-height: 24px;
-    --heading-6-font-weight: 900;
-
-    /* Inline Block */
-    --inline-block-padding-x: 12px;
-    --inline-block-padding-y: 8px;
-    --inline-block-radius: 4px;
-
-    /* Spacing - Core */
-    --space-0_5: 2px;
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 24px;
-    --space-6: 32px;
-    --space-7: 40px;
-    --space-8: 48px;
-    --space-9: 56px;
-    --space-10: 64px;
-    --space-11: 72px;
-    --space-12: 80px;
-    --space-13: 88px;
-    --space-14: 96px;
-    --space-15: 104px;
-    --space-16: 112px;
-    --space-17: 120px;
-    --space-18: 128px;
-
-    /* Spacing - Semantic */
-    --space-page-padding-x: var(--space-5);
-    --space-page-padding-y: var(--space-4);
-    --space-page-gap: var(--space-6);
-    --space-layer-1-padding-x: var(--space-3);
-    --space-layer-1-padding-y: var(--space-2);
-    --space-layer-1-gap: var(--space-2);
-    --space-layer-2-padding-x: var(--space-2);
-    --space-layer-2-padding-y: var(--space-2);
-    --space-layer-2-gap: var(--space-2);
-
-    /* Sizing */
-    --size-container-max-width: 1216px;
-
-    /* Button sizing (from Figma 19-71) */
-    --space-button-padding-x-xs: 8px;
-    --space-button-padding-y-xs: 4px;
-    --space-button-padding-x-sm: 12px;
-    --space-button-padding-y-sm: 6px;
-    --space-button-padding-x-md: 24px;
-    --space-button-padding-y-md: 8px;
-    --space-button-padding-x-lg: 32px;
-    --space-button-padding-y-lg: 12px;
-    --space-button-padding-x-xl: 42px;
-    --space-button-padding-y-xl: 16px;
-
-    --radius-button-xs: 2px;
-    --radius-button-sm: 6px;
-    --radius-button-md: 10px;
-    --radius-button-lg: 16px;
-    --radius-button-xl: 22px;
-    --radius-full: 9999px;
-
-    --ring-button-xs: 4px;
-    --ring-button-sm: 4px;
-    --ring-button-md: 6px;
-    --ring-button-lg: 8px;
-    --ring-button-xl: 8px;
-
-    --shadow-button-xs:
-        0px 1px 1px 0px rgba(13, 12, 13, 0.2),
-        0px 3px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-xs-pressed:
-        0px 3px 1px 0px rgba(13, 12, 13, 0.2),
-        0px 5px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-sm:
-        0px 2px 1px 0px rgba(13, 12, 13, 0.2),
-        0px 3px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-sm-pressed:
-        0px 4px 1px 0px rgba(13, 12, 13, 0.25),
-        0px 3px 12px 0px rgba(13, 12, 13, 0.12);
-    --shadow-button-md:
-        0px 3px 2px 0px rgba(13, 12, 13, 0.2),
-        0px 3px 12px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-md-pressed:
-        0px 4px 2px 0px rgba(13, 12, 13, 0.25),
-        0px 3px 12px 0px rgba(13, 12, 13, 0.12);
-    --shadow-button-lg:
-        0px 3px 2px 0px rgba(13, 12, 13, 0.2),
-        0px 5px 16px 0px rgba(13, 12, 13, 0.08);
-    --shadow-button-lg-pressed:
-        0px 4px 2px 0px rgba(13, 12, 13, 0.25),
-        0px 5px 16px 0px rgba(13, 12, 13, 0.12);
-    --shadow-button-xl:
-        0px 4px 1px 0px rgba(13, 12, 13, 0.25),
-        0px 4px 18px 0px rgba(13, 12, 13, 0.1);
-    --shadow-button-xl-pressed:
-        0px 6px 1px 0px rgba(13, 12, 13, 0.25),
-        0px 4px 18px 0px rgba(13, 12, 13, 0.15);
-
-    /* Font family (Serif) */
-    --font-serif: Laila;
-    --font-sans: Nunito;
-    --font-handwriting: Caveat;
-    --font-monospace: Inconsolata;
-}
-
-@media (width >= 768px) {
-    :root {
-        --space-page-padding-x: var(--space-3);
-        --space-page-padding-y: var(--space-4);
-        --space-page-gap: var(--space-6);
-        --space-layer-1-padding-x: var(--space-4);
-        --space-layer-1-padding-y: var(--space-3);
-        --space-layer-1-gap: var(--space-3);
-        --space-layer-2-padding-x: var(--space-3);
-        --space-layer-2-padding-y: var(--space-3);
-        --space-layer-2-gap: var(--space-3);
+    #root,
+    #__next {
+        isolation: isolate;
     }
 }
 
-@media (width >= 1024px) {
+@layer base {
     :root {
-        --space-page-padding-x: var(--space-4);
-        --space-page-padding-y: var(--space-5);
-        --space-page-gap: var(--space-7);
-        --space-layer-1-padding-x: var(--space-5);
-        --space-layer-1-padding-y: var(--space-4);
-        --space-layer-1-gap: var(--space-4);
-        --space-layer-2-padding-x: var(--space-4);
-        --space-layer-2-padding-y: var(--space-4);
-        --space-layer-2-gap: var(--space-4);
-    }
-}
+        color-scheme: light dark;
+        /* Base colors (600 values) */
+        --color-motif: var(--soul);
+        --gray: oklch(from #69646d l c h);
+        --blue-gray: oklch(from #6a828b l c h);
+        --soul: oklch(from #0372d3 l c h);
+        --heart: oklch(from #d63854 l c h);
+        --orangesicle: oklch(from #cf7012 l c h);
+        --lemon: oklch(from #f2da02 l c h);
+        --royal: oklch(from #b538d6 l c h);
+        --rosey: oklch(from #d64b95 l c h);
+        --grass: oklch(from #3dab3a l c h);
 
-@media (width >= 1280px) {
-    :root {
-        --space-page-padding-x: var(--space-5);
-        --space-page-padding-y: var(--space-6);
-        --space-page-gap: var(--space-8);
-        --space-layer-1-padding-x: var(--space-6);
-        --space-layer-1-padding-y: var(--space-5);
-        --space-layer-1-gap: var(--space-5);
-        --space-layer-2-padding-x: var(--space-5);
-        --space-layer-2-padding-y: var(--space-5);
-        --space-layer-2-gap: var(--space-5);
-    }
-}
-
-@media (width >= 1440px) {
-    :root {
-        --space-page-padding-x: var(--space-6);
-        --space-page-padding-y: var(--space-7);
-        --space-page-gap: var(--space-9);
-        --space-layer-1-padding-x: var(--space-7);
-        --space-layer-1-padding-y: var(--space-6);
-        --space-layer-1-gap: var(--space-6);
-        --space-layer-2-padding-x: var(--space-6);
-        --space-layer-2-padding-y: var(--space-6);
-        --space-layer-2-gap: var(--space-6);
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-base: var(--color-lovely-ui-black);
-        --color-contrast: var(--color-lovely-ui-white);
-
-        --lightness-100: 2%;
-        --lightness-200: 6%;
-        --lightness-300: 10%;
-        --lightness-400: 15%;
-        --lightness-500: 20%;
-        --lightness-600: 25%;
-        --lightness-700: 30%;
-        --lightness-800: 36%;
-        --lightness-900: 42%;
+        /* Lightness scale (100–2000) */
+        --lightness-100: 100%;
+        --lightness-200: 97%;
+        --lightness-300: 93%;
+        --lightness-400: 89%;
+        --lightness-500: 85%;
+        --lightness-600: 80%;
+        --lightness-700: 75%;
+        --lightness-800: 69%;
+        --lightness-900: 63%;
         --lightness-1000: 50%;
-        --lightness-1100: 60%;
-        --lightness-1200: 67%;
-        --lightness-1300: 72%;
-        --lightness-1400: 77%;
-        --lightness-1500: 82%;
-        --lightness-1600: 87%;
-        --lightness-1700: 91%;
-        --lightness-1800: 95%;
-        --lightness-1900: 97%;
-        --lightness-2000: 100%;
+        --lightness-1100: 45%;
+        --lightness-1200: 40%;
+        --lightness-1300: 35%;
+        --lightness-1400: 30%;
+        --lightness-1500: 24%;
+        --lightness-1600: 19%;
+        --lightness-1700: 14%;
+        --lightness-1800: 10%;
+        --lightness-1900: 6%;
+        --lightness-2000: 1%;
 
-        --chroma-100: c;
-        --chroma-200: c;
-        --chroma-300: c;
-        --chroma-400: c;
-        --chroma-500: c;
+        /* Chroma scale */
+        --chroma-100: calc(l * c * 0.2);
+        --chroma-200: calc(l * c * 0.45);
+        --chroma-300: calc(l * c * 0.6);
+        --chroma-400: calc(l * c * 0.75);
+        --chroma-500: calc(l * c * 0.9);
         --chroma-600: c;
         --chroma-700: c;
         --chroma-800: c;
@@ -561,15 +131,488 @@ h6 {
         --chroma-1300: c;
         --chroma-1400: c;
         --chroma-1500: c;
-        --chroma-1600: calc(l * c * 0.9);
-        --chroma-1700: calc(l * c * 0.75);
-        --chroma-1800: calc(l * c * 0.6);
-        --chroma-1900: calc(l * c * 0.45);
-        --chroma-2000: calc(l * c * 0.2);
-    }
-}
+        --chroma-1600: c;
+        --chroma-1700: c;
+        --chroma-1800: c;
+        --chroma-1900: c;
+        --chroma-2000: c;
 
-body {
-    background-color: var(--color-page-bg);
-    color: var(--color-text-primary);
+        /* Gray scale */
+        --color-gray-100: oklch(from var(--gray) var(--lightness-100) c h);
+        --color-gray-200: oklch(from var(--gray) var(--lightness-200) c h);
+        --color-gray-300: oklch(from var(--gray) var(--lightness-300) c h);
+        --color-gray-400: oklch(from var(--gray) var(--lightness-400) c h);
+        --color-gray-500: oklch(from var(--gray) var(--lightness-500) c h);
+        --color-gray-600: oklch(from var(--gray) var(--lightness-600) c h);
+        --color-gray-700: oklch(from var(--gray) var(--lightness-700) c h);
+        --color-gray-800: oklch(from var(--gray) var(--lightness-800) c h);
+        --color-gray-900: oklch(from var(--gray) var(--lightness-900) c h);
+        --color-gray-1000: oklch(from var(--gray) var(--lightness-1000) c h);
+        --color-gray-1100: oklch(from var(--gray) var(--lightness-1100) c h);
+        --color-gray-1200: oklch(from var(--gray) var(--lightness-1200) c h);
+        --color-gray-1300: oklch(from var(--gray) var(--lightness-1300) c h);
+        --color-gray-1400: oklch(from var(--gray) var(--lightness-1400) c h);
+        --color-gray-1500: oklch(from var(--gray) var(--lightness-1500) c h);
+        --color-gray-1600: oklch(from var(--gray) var(--lightness-1600) c h);
+        --color-gray-1700: oklch(from var(--gray) var(--lightness-1700) c h);
+        --color-gray-1800: oklch(from var(--gray) var(--lightness-1800) c h);
+        --color-gray-1900: oklch(from var(--gray) var(--lightness-1900) c h);
+        --color-gray-2000: oklch(from var(--gray) var(--lightness-2000) c h);
+
+        /* Blue gray scale */
+        --color-blue-gray-100: oklch(
+            from var(--blue-gray) var(--lightness-100) var(--chroma-100) h
+        );
+        --color-blue-gray-200: oklch(
+            from var(--blue-gray) var(--lightness-200) var(--chroma-200) h
+        );
+        --color-blue-gray-300: oklch(
+            from var(--blue-gray) var(--lightness-300) var(--chroma-300) h
+        );
+        --color-blue-gray-400: oklch(
+            from var(--blue-gray) var(--lightness-400) var(--chroma-400) h
+        );
+        --color-blue-gray-500: oklch(
+            from var(--blue-gray) var(--lightness-500) var(--chroma-500) h
+        );
+        --color-blue-gray-600: oklch(
+            from var(--blue-gray) var(--lightness-600) var(--chroma-600) h
+        );
+        --color-blue-gray-700: oklch(
+            from var(--blue-gray) var(--lightness-700) var(--chroma-700) h
+        );
+        --color-blue-gray-800: oklch(
+            from var(--blue-gray) var(--lightness-800) var(--chroma-800) h
+        );
+        --color-blue-gray-900: oklch(
+            from var(--blue-gray) var(--lightness-900) var(--chroma-900) h
+        );
+        --color-blue-gray-1000: oklch(
+            from var(--blue-gray) var(--lightness-1000) var(--chroma-1000) h
+        );
+        --color-blue-gray-1100: oklch(
+            from var(--blue-gray) var(--lightness-1100) var(--chroma-1100) h
+        );
+        --color-blue-gray-1200: oklch(
+            from var(--blue-gray) var(--lightness-1200) var(--chroma-1200) h
+        );
+        --color-blue-gray-1300: oklch(
+            from var(--blue-gray) var(--lightness-1300) var(--chroma-1300) h
+        );
+        --color-blue-gray-1400: oklch(
+            from var(--blue-gray) var(--lightness-1400) var(--chroma-1400) h
+        );
+        --color-blue-gray-1500: oklch(
+            from var(--blue-gray) var(--lightness-1500) var(--chroma-1500) h
+        );
+        --color-blue-gray-1600: oklch(
+            from var(--blue-gray) var(--lightness-1600) var(--chroma-1600) h
+        );
+        --color-blue-gray-1700: oklch(
+            from var(--blue-gray) var(--lightness-1700) var(--chroma-1700) h
+        );
+        --color-blue-gray-1800: oklch(
+            from var(--blue-gray) var(--lightness-1800) var(--chroma-1800) h
+        );
+        --color-blue-gray-1900: oklch(
+            from var(--blue-gray) var(--lightness-1900) var(--chroma-1900) h
+        );
+        --color-blue-gray-2000: oklch(
+            from var(--blue-gray) var(--lightness-2000) var(--chroma-2000) h
+        );
+
+        /* UI */
+        --color-lovely-ui-white: #fcfcfc;
+        --color-lovely-ui-black: #060606;
+        --color-base: var(--color-lovely-ui-white);
+        --color-contrast: var(--color-lovely-ui-black);
+
+        /* Atoms – Typography / Meaning (from Figma 216-411) */
+        --color-typography-meaning-contrast-bold-neutral: var(
+            --color-blue-gray-100
+        );
+        --color-background-meaning-bold-neutral: var(--color-blue-gray-700);
+
+        /* Semantic colors */
+        --color-page-bg: var(--color-gray-100);
+        --color-surface: var(--color-gray-100);
+        --color-text-primary: var(--color-gray-2000);
+        --color-text-muted: var(--color-gray-1200);
+        --color-border-subtle: var(--color-gray-300);
+        --color-border-strong: var(--color-gray-500);
+        --color-footer-bg: radial-gradient(
+            ellipse at top,
+            var(--color-gray-2000) 75%,
+            var(--color-gray-1800) 100%
+        );
+        --color-footer-text: var(--color-gray-400);
+        --color-footer-link: var(--color-gray-400);
+        --color-footer-link-hover: var(--color-gray-100);
+        --color-footer-link-focus: var(--color-gray-100);
+
+        --color-brand-700: oklch(
+            from var(--rosey) var(--lightness-700) var(--chroma-700) h
+        );
+        --color-accent-violet-700: oklch(
+            from var(--royal) var(--lightness-700) var(--chroma-700) h
+        );
+        --color-accent-rose-700: oklch(
+            from var(--heart) var(--lightness-700) var(--chroma-700) h
+        );
+        --color-accent-rose-600: oklch(
+            from var(--heart) var(--lightness-600) var(--chroma-600) h
+        );
+        --color-accent-soft-rose: oklch(
+            from var(--rosey) var(--lightness-200) var(--chroma-200) h
+        );
+        --color-accent-soft-violet: oklch(
+            from var(--royal) var(--lightness-200) var(--chroma-200) h
+        );
+        --color-accent-soft-pink: oklch(
+            from var(--heart) var(--lightness-200) var(--chroma-200) h
+        );
+
+        --color-pronoun-she: light-dark(
+            oklch(from var(--rosey) var(--lightness-900) var(--chroma-900) h),
+            oklch(from var(--rosey) var(--lightness-1500) var(--chroma-1500) h)
+        );
+        --color-pronoun-he: light-dark(
+            oklch(from var(--royal) var(--lightness-900) var(--chroma-900) h),
+            oklch(from var(--royal) var(--lightness-1500) var(--chroma-1500) h)
+        );
+        --color-pronoun-they: light-dark(
+            oklch(from var(--heart) var(--lightness-900) var(--chroma-900) h),
+            oklch(from var(--heart) var(--lightness-1500) var(--chroma-1500) h)
+        );
+        --color-pronoun-other: light-dark(
+            oklch(from var(--heart) var(--lightness-1000) var(--chroma-1000) h),
+            oklch(from var(--heart) var(--lightness-1500) var(--chroma-1500) h)
+        );
+        --color-error-text: light-dark(
+            oklch(from var(--heart) var(--lightness-900) var(--chroma-900) h),
+            oklch(from var(--heart) var(--lightness-1500) var(--chroma-1500) h)
+        );
+
+        /* Typography – Extra Small Paragraph */
+        --extra-small-paragraph-letter-spacing: 0;
+        --extra-small-paragraph-font-size: 12px;
+        --extra-small-paragraph-line-height: 18px;
+
+        /* Typography – Small Paragraph */
+        --small-paragraph-letter-spacing: 0;
+        --small-paragraph-font-size: 14px;
+        --small-paragraph-line-height: 23.8px;
+
+        /* Typography – Paragraph */
+        --paragraph-letter-spacing: 0;
+        --paragraph-font-size: 16px;
+        --paragraph-line-height: 27.2px;
+
+        /* Typography – Large Paragraph */
+        --large-paragraph-letter-spacing: 0;
+        --large-paragraph-font-size: 20px;
+        --large-paragraph-line-height: 30px;
+
+        /* Typography – Display */
+        --display-letter-spacing: 0;
+        --display-font-size: 72px;
+        --display-line-height: 72px;
+        --display-font-weight: 900;
+
+        /* Typography – Heading */
+        --title-letter-spacing: 0;
+        --title-font-size: 36px;
+        --title-font-weight: 900;
+        --title-line-height: 40px;
+
+        /* Typography – Subheading */
+        --subtitle-letter-spacing: 0;
+        --subtitle-font-size: 24px;
+        --subtitle-line-height: 32px;
+
+        /* Typography - Heading Level 1 */
+        --heading-1-letter-spacing: 0;
+        --heading-1-font-size: 48px;
+        --heading-1-line-height: 48px;
+        --heading-1-font-weight: 900;
+
+        /* Typography - Heading Level 2 */
+        --heading-2-letter-spacing: 0;
+        --heading-2-font-size: 30px;
+        --heading-2-line-height: 36px;
+        --heading-2-font-weight: 900;
+
+        /* Typography - Heading Level 3 */
+        --heading-3-letter-spacing: 0;
+        --heading-3-font-size: 24px;
+        --heading-3-line-height: 32px;
+        --heading-3-font-weight: 700;
+
+        /* Typography - Heading Level 4 */
+        --heading-4-letter-spacing: 0;
+        --heading-4-font-size: 20px;
+        --heading-4-line-height: 28px;
+        --heading-4-font-weight: 700;
+
+        /* Typography - Heading Level 5 */
+        --heading-5-letter-spacing: 0;
+        --heading-5-font-size: 18px;
+        --heading-5-line-height: 28px;
+        --heading-5-font-weight: 700;
+
+        /* Typography - Heading Level 6 */
+        --heading-6-letter-spacing: 0;
+        --heading-6-font-size: 16px;
+        --heading-6-line-height: 24px;
+        --heading-6-font-weight: 900;
+
+        /* Inline Block */
+        --inline-block-padding-x: 12px;
+        --inline-block-padding-y: 8px;
+        --inline-block-radius: 4px;
+
+        /* Spacing - Core */
+        --space-0_5: 2px;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 32px;
+        --space-7: 40px;
+        --space-8: 48px;
+        --space-9: 56px;
+        --space-10: 64px;
+        --space-11: 72px;
+        --space-12: 80px;
+        --space-13: 88px;
+        --space-14: 96px;
+        --space-15: 104px;
+        --space-16: 112px;
+        --space-17: 120px;
+        --space-18: 128px;
+
+        /* Spacing - Semantic */
+        --space-page-padding-x: var(--space-5);
+        --space-page-padding-y: var(--space-4);
+        --space-page-gap: var(--space-6);
+        --space-layer-1-padding-x: var(--space-3);
+        --space-layer-1-padding-y: var(--space-2);
+        --space-layer-1-gap: var(--space-2);
+        --space-layer-2-padding-x: var(--space-2);
+        --space-layer-2-padding-y: var(--space-2);
+        --space-layer-2-gap: var(--space-2);
+
+        /* Sizing */
+        --size-container-max-width: 1216px;
+
+        /* Button sizing (from Figma 19-71) */
+        --space-button-padding-x-xs: 8px;
+        --space-button-padding-y-xs: 4px;
+        --space-button-padding-x-sm: 12px;
+        --space-button-padding-y-sm: 6px;
+        --space-button-padding-x-md: 24px;
+        --space-button-padding-y-md: 8px;
+        --space-button-padding-x-lg: 32px;
+        --space-button-padding-y-lg: 12px;
+        --space-button-padding-x-xl: 42px;
+        --space-button-padding-y-xl: 16px;
+
+        --radius-button-xs: 2px;
+        --radius-button-sm: 6px;
+        --radius-button-md: 10px;
+        --radius-button-lg: 16px;
+        --radius-button-xl: 22px;
+        --radius-full: 9999px;
+
+        --ring-button-xs: 4px;
+        --ring-button-sm: 4px;
+        --ring-button-md: 6px;
+        --ring-button-lg: 8px;
+        --ring-button-xl: 8px;
+
+        --shadow-sm:
+            0px 1px 1px 0px rgba(13, 12, 13, 0.2),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+        --shadow-md:
+            0px 2px 1px 0px rgba(13, 12, 13, 0.2),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+        --shadow-lg:
+            0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+            0px 5px 16px 0px rgba(13, 12, 13, 0.08);
+        --shadow-xl:
+            0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+            0px 5px 16px 0px rgba(13, 12, 13, 0.12);
+        --shadow-2xl:
+            0px 6px 2px 0px rgba(13, 12, 13, 0.25),
+            0px 4px 18px 0px rgba(13, 12, 13, 0.1);
+        --shadow-3xl:
+            0px 8px 2px 0px rgba(13, 12, 13, 0.25),
+            0px 6px 18px 0px rgba(13, 12, 13, 0.15);
+        --shadow-4xl:
+            0px 10px 2px 0px rgba(13, 12, 13, 0.25),
+            0px 8px 18px 0px rgba(13, 12, 13, 0.15);
+
+        --shadow-button-xs:
+            0px 1px 1px 0px rgba(13, 12, 13, 0.2),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+        --shadow-button-xs-pressed:
+            0px 3px 1px 0px rgba(13, 12, 13, 0.2),
+            0px 5px 12px 0px rgba(13, 12, 13, 0.08);
+        --shadow-button-sm:
+            0px 2px 1px 0px rgba(13, 12, 13, 0.2),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+        --shadow-button-sm-pressed:
+            0px 4px 1px 0px rgba(13, 12, 13, 0.25),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.12);
+        --shadow-button-md:
+            0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.08);
+        --shadow-button-md-pressed:
+            0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+            0px 3px 12px 0px rgba(13, 12, 13, 0.12);
+        --shadow-button-lg:
+            0px 3px 2px 0px rgba(13, 12, 13, 0.2),
+            0px 5px 16px 0px rgba(13, 12, 13, 0.08);
+        --shadow-button-lg-pressed:
+            0px 4px 2px 0px rgba(13, 12, 13, 0.25),
+            0px 5px 16px 0px rgba(13, 12, 13, 0.12);
+        --shadow-button-xl:
+            0px 4px 1px 0px rgba(13, 12, 13, 0.25),
+            0px 4px 18px 0px rgba(13, 12, 13, 0.1);
+        --shadow-button-xl-pressed:
+            0px 6px 1px 0px rgba(13, 12, 13, 0.25),
+            0px 4px 18px 0px rgba(13, 12, 13, 0.15);
+
+        /* Font family (Serif) */
+        --font-serif: Laila;
+        --font-sans: Nunito;
+        --font-handwriting: Caveat;
+        --font-monospace: Inconsolata;
+    }
+
+    @media (width >= 768px) {
+        :root {
+            --space-page-padding-x: var(--space-3);
+            --space-page-padding-y: var(--space-4);
+            --space-page-gap: var(--space-6);
+            --space-layer-1-padding-x: var(--space-4);
+            --space-layer-1-padding-y: var(--space-3);
+            --space-layer-1-gap: var(--space-3);
+            --space-layer-2-padding-x: var(--space-3);
+            --space-layer-2-padding-y: var(--space-3);
+            --space-layer-2-gap: var(--space-3);
+        }
+    }
+
+    @media (width >= 1024px) {
+        :root {
+            --space-page-padding-x: var(--space-4);
+            --space-page-padding-y: var(--space-5);
+            --space-page-gap: var(--space-7);
+            --space-layer-1-padding-x: var(--space-5);
+            --space-layer-1-padding-y: var(--space-4);
+            --space-layer-1-gap: var(--space-4);
+            --space-layer-2-padding-x: var(--space-4);
+            --space-layer-2-padding-y: var(--space-4);
+            --space-layer-2-gap: var(--space-4);
+        }
+    }
+
+    @media (width >= 1280px) {
+        :root {
+            --space-page-padding-x: var(--space-5);
+            --space-page-padding-y: var(--space-6);
+            --space-page-gap: var(--space-8);
+            --space-layer-1-padding-x: var(--space-6);
+            --space-layer-1-padding-y: var(--space-5);
+            --space-layer-1-gap: var(--space-5);
+            --space-layer-2-padding-x: var(--space-5);
+            --space-layer-2-padding-y: var(--space-5);
+            --space-layer-2-gap: var(--space-5);
+        }
+    }
+
+    @media (width >= 1440px) {
+        :root {
+            --space-page-padding-x: var(--space-6);
+            --space-page-padding-y: var(--space-7);
+            --space-page-gap: var(--space-9);
+            --space-layer-1-padding-x: var(--space-7);
+            --space-layer-1-padding-y: var(--space-6);
+            --space-layer-1-gap: var(--space-6);
+            --space-layer-2-padding-x: var(--space-6);
+            --space-layer-2-padding-y: var(--space-6);
+            --space-layer-2-gap: var(--space-6);
+        }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --color-base: var(--color-lovely-ui-black);
+            --color-contrast: var(--color-lovely-ui-white);
+
+            --lightness-100: 2%;
+            --lightness-200: 6%;
+            --lightness-300: 10%;
+            --lightness-400: 15%;
+            --lightness-500: 20%;
+            --lightness-600: 25%;
+            --lightness-700: 30%;
+            --lightness-800: 36%;
+            --lightness-900: 42%;
+            --lightness-1000: 50%;
+            --lightness-1100: 60%;
+            --lightness-1200: 67%;
+            --lightness-1300: 72%;
+            --lightness-1400: 77%;
+            --lightness-1500: 82%;
+            --lightness-1600: 87%;
+            --lightness-1700: 91%;
+            --lightness-1800: 95%;
+            --lightness-1900: 97%;
+            --lightness-2000: 100%;
+
+            --chroma-100: c;
+            --chroma-200: c;
+            --chroma-300: c;
+            --chroma-400: c;
+            --chroma-500: c;
+            --chroma-600: c;
+            --chroma-700: c;
+            --chroma-800: c;
+            --chroma-900: c;
+            --chroma-1000: c;
+            --chroma-1100: c;
+            --chroma-1200: c;
+            --chroma-1300: c;
+            --chroma-1400: c;
+            --chroma-1500: c;
+            --chroma-1600: calc(l * c * 0.9);
+            --chroma-1700: calc(l * c * 0.75);
+            --chroma-1800: calc(l * c * 0.6);
+            --chroma-1900: calc(l * c * 0.45);
+            --chroma-2000: calc(l * c * 0.2);
+        }
+    }
+
+    body {
+        background-color: var(--color-page-bg);
+        color: var(--color-text-primary);
+        font-family: var(--font-sans);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-serif);
+    }
+
+    code,
+    pre {
+        font-family: var(--font-monospace);
+    }
 }

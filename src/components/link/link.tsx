@@ -5,16 +5,19 @@ import {
 
 import styles from "./link.module.css";
 import { mergeProps } from "react-aria";
+import { Text } from "../text/text";
+import { useMotif } from "@/hooks/use-motif";
 
-export interface LinkProps extends AriaLinkProps {
-    appearance?: "link" | "button";
-}
+export interface LinkProps extends AriaLinkProps {}
 
-export const Link = ({ appearance, ...otherProps }: LinkProps) => {
-    const props = mergeProps(otherProps, {
-        className: appearance === "button" ? styles.button : styles.link,
-        "data-appearance": appearance,
-    });
+export const Link = ({ ...otherProps }: LinkProps) => {
+    const props = mergeProps(
+        otherProps,
+        {
+            className: styles.link,
+        },
+        useMotif("soul"),
+    );
 
-    return <AriaLink {...props} />;
+    return <Text as={AriaLink} {...props} />;
 };

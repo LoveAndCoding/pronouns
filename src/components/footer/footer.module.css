@@ -1,65 +1,68 @@
-.footer {
-    background: var(--color-footer-bg);
-    color: var(--color-footer-text);
-    padding: var(--space-10) 0 var(--space-6);
-}
+@layer organism {
+    .footer {
+        background: var(--color-footer-bg);
+        color: var(--color-footer-text);
+        padding: var(--space-10) 0 var(--space-6);
+    }
 
-.inner {
-    display: grid;
-    gap: var(--space-8);
-    grid-template-columns: 1.25fr repeat(3, 1fr);
-    margin: 0 auto;
-    max-width: 1216px;
-    padding: 0 var(--space-6);
-}
-
-.section {
-    display: grid;
-    gap: var(--space-3);
-    grid-template-rows: auto 1fr;
-}
-
-.heading {
-    color: var(--color-footer-text);
-    margin: 0;
-}
-
-.madeWithLove {
-    margin-top: var(--space-4);
-}
-
-.love {
-    font-size: 16px;
-    margin-right: var(--space-2);
-}
-
-.copyright {
-    grid-column: span 4;
-    text-align: center;
-}
-
-.link {
-    color: var(--color-footer-link);
-    text-decoration: none;
-}
-
-.link[data-hovered] {
-    color: var(--color-footer-link-hover);
-    text-decoration: underline;
-}
-
-.link[data-focus-visible] {
-    border-radius: var(--inline-block-radius);
-    outline: 2px solid var(--color-footer-link-focus);
-    outline-offset: 2px;
-}
-
-@media (max-width: 768px) {
     .inner {
-        grid-template-columns: 1fr;
+        display: grid;
+        gap: var(--space-8);
+        grid-template-columns: 1.25fr repeat(3, 1fr);
+        margin: 0 auto;
+        max-width: 1216px;
+        padding: 0 var(--space-6);
+    }
+
+    .section {
+        display: grid;
+        gap: var(--space-3);
+        grid-template-rows: auto 1fr;
+    }
+
+    .heading {
+        color: var(--color-footer-text);
+        margin: 0;
+    }
+
+    .madeWithLove {
+        margin-top: var(--space-4);
+    }
+
+    .love {
+        display: inline-block;
+        font-size: 16px;
+        margin-right: var(--space-2);
     }
 
     .copyright {
-        grid-column: span 1;
+        grid-column: span 4;
+        text-align: center;
+    }
+
+    .link {
+        color: var(--color-footer-link);
+        text-decoration: none;
+    }
+
+    .link[data-hovered] {
+        color: var(--color-footer-link-hover);
+        text-decoration: underline;
+    }
+
+    .link[data-focus-visible] {
+        border-radius: var(--inline-block-radius);
+        outline: 2px solid var(--color-footer-link-focus);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+        .inner {
+            grid-template-columns: 1fr;
+        }
+
+        .copyright {
+            grid-column: span 1;
+        }
     }
 }

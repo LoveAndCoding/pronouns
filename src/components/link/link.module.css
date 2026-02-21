@@ -1,47 +1,19 @@
-.link {
-    color: light-dark(var(--color-soul-600), var(--color-soul-200));
-    cursor: pointer;
-    font-weight: 500;
-    text-decoration: underline;
+@layer atom {
+    .link {
+        color: var(--motif-1200);
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: underline;
 
-    &[data-hovered] {
-        color: light-dark(var(--color-soul-700), var(--color-soul-300));
-    }
+        &[data-hovered] {
+            color: var(--motif-1400);
+        }
 
-    &[data-focus-visible] {
-        border-radius: var(--inline-block-radius);
-        outline: 4px solid currentColor;
-        outline-offset: 3px;
-    }
-}
-
-.button {
-    background-color: light-dark(var(--color-soul-600), var(--color-soul-400));
-    border-radius: var(--inline-block-radius);
-    color: light-dark(
-        var(--color-lovely-ui-white),
-        var(--color-lovely-ui-black)
-    );
-    cursor: pointer;
-    font-weight: 500;
-    padding: var(--inline-block-padding-y) var(--inline-block-padding-x);
-    text-decoration: none;
-
-    &[data-hovered] {
-        background-color: light-dark(
-            var(--color-soul-700),
-            var(--color-soul-300)
-        );
-    }
-
-    &[data-pressed] {
-        background-color: light-dark(
-            var(--color-soul-800),
-            var(--color-soul-400)
-        );
-    }
-
-    &[data-focus-visible] {
-        outline: 4px solid var(--color-soul-500);
+        &[data-focus-visible] {
+            border-radius: var(--inline-block-radius);
+            color: var(--motif-1400);
+            outline: 4px solid currentColor;
+            outline-offset: 3px;
+        }
     }
 }

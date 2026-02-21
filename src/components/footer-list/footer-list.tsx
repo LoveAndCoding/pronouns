@@ -15,9 +15,9 @@ export interface FooterListProps extends HTMLAttributes<HTMLUListElement> {
     className?: string;
 }
 
-export function FooterList({ items, className, ...otherProps }: FooterListProps) {
+export function FooterList({ items, ...otherProps }: FooterListProps) {
     const mergedProps = mergeProps(otherProps, {
-        className: [styles.list, className].filter(Boolean).join(" "),
+        className: styles.list,
     });
 
     return (

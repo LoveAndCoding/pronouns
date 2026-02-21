@@ -1,10 +1,12 @@
+"use client";
 import type { HTMLAttributes, ReactNode } from "react";
 import { mergeProps } from "react-aria";
+import { Link } from "react-aria-components";
 
-import styles from "./footer.module.css";
 import { FooterList } from "../footer-list/footer-list";
 import { Text } from "../text/text";
-import { Link } from "react-aria-components";
+
+import styles from "./footer.module.css";
 
 export interface FooterProps extends HTMLAttributes<HTMLElement> {
     className?: string;
